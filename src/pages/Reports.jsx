@@ -7,8 +7,9 @@ import { useState } from 'react';
 import { ChevronDown, Calendar } from 'lucide-react';
 import { AiText } from '../components/AiMark';
 import { useApi, ApiGate } from '../api/useApi.jsx';
-import { projectReports, taskReports, teamReports } from '../api/resources';
-import { BarChart, ColumnChart } from '../components/Charts';
+import { projectReports, taskReports, teamReports, listAllProjects } from '../api/resources';
+import { loadTasks, reportSeries } from '../components/OverviewChart';
+import { AreaChart, ColumnChart } from '../components/Charts';
 import Dropdown from '../components/Dropdown';
 import './Reports.css';
 
@@ -21,6 +22,7 @@ export default function Reports() {
     const [t, pr, tm] = await Promise.all([taskReports(), projectReports(), teamReports()]);
     return { tasks: t?.data ?? t, projects: pr?.data ?? pr, teams: tm?.data ?? tm };
   }, null);
+  const hist = useApi(async () => { const ps = await listAllProjects(); return { projects: ps.map((p) => ({ id: p.id, name: p.name })), ...(await loadTasks(ps.slice(0, 15).map((p) => p.id))) }; }, null);
   if (state.loading || state.error || !state.data) {
     return <div className="page reports-page"><ApiGate state={state}>{() => null}</ApiGate></div>;
   }
@@ -29,11 +31,17 @@ export default function Reports() {
   const kpis = [
     { label: 'Task Completion Rate', value: pct(ts?.completion_rate) },
     { label: 'Projects Completion Rate', value: pct(ps?.average_completion_rate) },
-    { label: 'Teams Activity Rate', value: tms ? `${tms.total_teams} teams` : '—' },
+    { label: 'Teams Activity Rate', value: (() => { const l = (Array.isArray(teams?.teams) ? teams.teams : []).filter((t) => Number.isFinite(Number(t.completion_rate))); return l.length ? pct(l.reduce((a, t) => a + Number(t.completion_rate), 0) / l.length) : (tms ? `${tms.total_teams} teams` : '—'); })() },
   ];
   const projList = Array.isArray(projects?.projects) ? projects.projects : [];
   const shownProjects = projList.filter((p) => only === 'All Projects' || p.name === only);
   const teamList = Array.isArray(teams?.teams) ? teams.teams : [];
+  const year = new Date().getFullYear();
+  const h = !hist.loading && !hist.error ? hist.data : null;
+  const pid = projList.find((p) => p.name === only)?.id ?? h?.projects.find((p) => p.name === only)?.id;
+  const charts = h ? reportSeries(h.tasks, year) : null;
+  const projCum = h ? reportSeries(only === 'All Projects' ? h.tasks : h.tasks.filter((t) => t.projectId === pid), year).cumulative : [];
+  const histNote = <p className="muted bar-empty">{hist.error ? 'Could not load task history.' : 'Loading…'}</p>;
   const statusRows = ts ? [
     { label: 'Completed', value: num(ts.completed_tasks), color: '#16A34A' },
     { label: 'In progress', value: num(ts.in_progress_tasks), color: '#005AFB' },
@@ -51,20 +59,25 @@ export default function Reports() {
           </div>
         ))}
         <div className="card chart-card">
-          <div className="row-between"><h3 className="card-title">Task Completion vs Deadline</h3></div>
-          <ColumnChart points={statusRows.map((r) => ({ label: r.label, value: r.value }))} colors={statusRows.map((r) => r.color)} label="Task counts by status" empty="No tasks yet." />
-          {ts && <p className="muted" style={{ margin: '8px 0 0' }}>On-time completion: {pct(ts.on_time_completion_rate)}</p>}
+          <div className="row-between"><h3 className="card-title">Task Completion Time vs Deadline</h3></div>
+          {charts ? <ColumnChart points={charts.onTime} colors={['#005AFB']} fixedTop={100} showValues={false} label="Tasks completed on or before their deadline, % per month" empty="No tasks yet." /> : histNote}
+          <p className="muted rp-note">% of tasks completed on or before their due date, per month ({year}, by completion date){ts?.on_time_completion_rate != null ? ` · overall ${pct(ts.on_time_completion_rate)}` : ''}</p>
         </div>
         <div className="card chart-card">
           <div className="row-between">
             <h3 className="card-title">Projects Progress</h3>
             <Dropdown label={only} items={['All Projects', ...projList.map((p) => p.name)]} onPick={setOnly} icon={<ChevronDown size={14} />} />
           </div>
-          <BarChart rows={shownProjects.map((p) => ({ label: p.name, value: num(p.progress_percentage), text: `${Math.round(num(p.progress_percentage))}%` }))} max={100} empty="No projects yet." />
+          {charts ? <AreaChart points={projCum} color="#22C55E" fixedTop={100} label="Project completion, cumulative % by month" unit=" %" /> : histNote}
+          <p className="muted rp-note">Cumulative % of tasks completed by month end ({year}){only === 'All Projects' ? ', all projects' : `, ${only}`}</p>
         </div>
         <div className="card chart-card">
-          <div className="row-between"><h3 className="card-title">Team Completion Rate</h3></div>
-          <BarChart rows={teamList.map((t) => ({ label: t.team_name, value: num(t.completion_rate), text: `${Math.round(num(t.completion_rate))}% of ${num(t.total_tasks)}` }))} max={100} empty="No teams yet." />
+          <div className="row-between">
+            <h3 className="card-title">Worker Activity Rate</h3>
+            <Dropdown label="Monthly" items={['Monthly']} onPick={() => {}} icon={<ChevronDown size={14} />} />
+          </div>
+          {charts ? <AreaChart points={charts.perMonth} fill={false} label="Tasks completed per month" unit=" completed" /> : histNote}
+          <p className="muted rp-note">Tasks completed per month ({year}) across all projects</p>
         </div>
         <div className="card chart-card">
           <div className="row-between"><h3 className="card-title">Submit a detailed report</h3><AiText /></div>

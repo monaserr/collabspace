@@ -62,3 +62,30 @@ export function useOverview(projects = [], fixed = null) {
   }
   return { controls, body };
 }
+
+// All tasks (with dates) for the given project ids, read from each project's board. Shared by Reports.
+export async function loadTasks(ids) {
+  const boards = await Promise.all(ids.map((id) => getKanban(id).then(mapKanban).then((cols) => cols.flatMap((c) => c.tasks.map((t) => ({ ...t, projectId: id, _done: c.key === 'completed' })))).catch(() => null)));
+  return { failed: boards.filter((b) => !b).length, tasks: boards.filter(Boolean).flat() };
+}
+const when = (v) => { const d = v ? new Date(String(v).replace(' ', 'T')) : null; return d && !Number.isNaN(d.getTime()) ? d : null; };
+// Monthly series for a year (Jan..current month): on-time completion %, cumulative project completion %, completions.
+export function reportSeries(tasks, year) {
+  const now = new Date();
+  const last = year === now.getFullYear() ? now.getMonth() : 11;
+  const months = MONTHS.slice(0, last + 1);
+  const done = tasks.filter((t) => t._done);
+  const onTime = months.map((label, m) => {
+    const inM = done.filter((t) => { const c = when(t.completedAt); return c && c.getFullYear() === year && c.getMonth() === m && when(t.due); });
+    const ok = inM.filter((t) => when(t.completedAt) <= new Date(when(t.due).getTime() + 864e5 - 1)).length;
+    return { label, value: inM.length ? Math.round((ok / inM.length) * 100) : 0, n: inM.length };
+  });
+  const cumulative = months.map((label, m) => {
+    const end = new Date(year, m + 1, 0, 23, 59, 59);
+    const total = tasks.filter((t) => { const c = when(t.createdAt); return !c || c <= end; }).length;
+    const d = done.filter((t) => { const c = when(t.completedAt); return c && c <= end; }).length;
+    return { label, value: total ? Math.round((d / total) * 100) : 0 };
+  });
+  const perMonth = months.map((label, m) => ({ label, value: done.filter((t) => { const c = when(t.completedAt); return c && c.getFullYear() === year && c.getMonth() === m; }).length }));
+  return { onTime, cumulative, perMonth };
+}
