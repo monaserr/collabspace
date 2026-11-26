@@ -180,3 +180,25 @@ button.ai-spark:focus-visible { outline: 2px solid var(--blue); outline-offset: 
 .ai-wave { width: 30px; height: 30px; vertical-align: -6px; }
 .ai-empty::before { top: 14%; width: 760px; height: 420px; }
 .ai-empty::before { top: calc(14% + 94px); width: 520px; height: 300px; }
+
+/* Phone and small tablets: fit the measured header, keep the composer on screen above the keyboard line. */
+@media (max-width: 900px) {
+  .ai { height: calc(100vh - var(--nav-h, 110px)); height: calc(100dvh - var(--nav-h, 110px)); padding: 14px 16px 0; }
+  .ai-chatting { padding: 12px 12px 0; }
+  .ai-title-row .page-title { font-size: 26px; }
+  .ai-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .ai:not(.ai-chatting) .ai-scroll { justify-content: center; }
+  .ai-empty { padding-top: 0; }
+  .ai-empty::before { width: 320px; height: 220px; top: 40%; }
+  .ai-spark { width: 64px; height: 64px; }
+  .ai-empty h2 { font-size: 26px; }
+  .ai-empty p { font-size: 16px; }
+  .ai-inputbar, .ai-chatting .ai-inputbar { flex: none; margin: 10px 0 calc(12px + env(safe-area-inset-bottom)); padding: 12px 14px; min-height: 0; gap: 6px; }
+  .ai-bar-top input, .ai-chatting .ai-bar-top input { min-height: 40px; font-size: 16px; }
+  .ai-thread { padding: 8px 0; }
+  .ai-msg.asst .ai-bubble, .ai-msg.user .ai-bubble, .ai-chatting .ai-msg.asst .ai-bubble, .ai-chatting .ai-msg.user .ai-bubble { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+  .ai-col { min-width: 0; max-width: calc(100% - 52px); }
+  .ai-linkcard { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .ai-badge { width: 32px; height: 32px; font-size: 12px; }
+  .ai-send { padding: 10px 18px; font-size: 14px; }
+}
