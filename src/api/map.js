@@ -44,6 +44,7 @@ export function mapProject(p, i = 0) {
     description: p.description ?? '',
     priority: cap(p.priority ?? 'Medium'),
     status: p.status ?? 'active',
+    progress: p.progress_percentage ?? p.progress ?? null,
     due: p.deadline ?? p.due_date ?? p.end_date ?? '',
     start: p.start_date ?? p.start ?? '',
     deadline: p.deadline ?? p.due_date ?? p.end_date ?? '',

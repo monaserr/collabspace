@@ -13,7 +13,7 @@ import { useApi, ApiGate } from '../api/useApi.jsx';
 import { getProjectTeams, listFiles, uploadFile, listAllProjects, getKanban } from '../api/resources';
 import { arr, mapTeam, mapFileItem, formatDateTime, mapProject, mapKanban } from '../api/map';
 import { Plus, MoreVertical } from 'lucide-react';
-import { loadStats } from '../api/stats';
+import { loadStats, loadOverview } from '../api/stats';
 import { useOverview } from '../components/OverviewChart';
 import './ProjectDetail.css';
 
@@ -35,12 +35,13 @@ function Overview() {
   const proj = projList.data?.find((p) => String(p.id) === String(id));
   const known = !board.loading && !board.error;
   const bst = known ? countsOf(board.data) : null;
-  const ostat = useApi(async () => (await loadStats([id]))[id], null, [id]);
+  const ov = useApi(() => loadOverview(id), null, [id]);
+  const ostat = { data: ov.data?.stats ?? null };
   // Kanban counts when the board has tasks; otherwise the project's own task statistics (GET /projects/{id}/overview).
   const st = bst && bst.total > 0 ? bst : (ostat.data ?? bst);
   const dash = '—';
   const ovChart = useOverview(projList.data?.map((p) => ({ id: p.id, name: p.name })) ?? [], Number(id));
-  const members = (proj?.members || []);
+  const members = proj?.members?.length ? proj.members : (ov.data?.members || []);
   /* Source frame (Alpha-Overview): two columns. Left = Description, Project
      overview chart, Product Details. Right = Project Progress, Team Members.
      Column ratio 861:413 with 35px gaps, measured off the design export. */
@@ -79,6 +80,7 @@ function Overview() {
             <span><span className="pc-num"><strong>{st ? st.progress : dash}</strong><span className="muted">/{st ? st.total : dash}</span></span><span className="pc-label"><i className="pc-dot" style={{ background: 'var(--blue)' }} />In progress tasks</span></span>
             <span><span className="pc-num"><strong>{st ? st.done : dash}</strong><span className="muted">/{st ? st.total : dash}</span></span><span className="pc-label"><i className="pc-dot" style={{ background: '#22C55E' }} />Completed tasks</span></span>
           </div>
+          {st && st.total === 0 && <p className="muted" style={{ margin: '8px 0 0', fontSize: 12 }}>{ov.data?.stats ? 'The server reports 0 tasks for this project.' : `The server returned no task statistics for this project${ov.data?.keys?.length ? ` (fields: ${ov.data.keys.join(', ')})` : ''}.`}</p>}
         </div>
         <div className="card alpha-team-card">
           <h3 className="card-title">Team Members</h3>
