@@ -7,6 +7,7 @@ import { ClipboardList, ClipboardCheck, Briefcase, FileText, FileCode2, Database
 import { Gauge, ColumnChart } from '../components/Charts';
 import aiRobot from '../assets/ai-robot.png';
 import Dropdown from '../components/Dropdown';
+import { loadStats } from '../api/stats';
 import { useOverview } from '../components/OverviewChart';
 import { AvatarStack, PriorityChip, InitialsAvatar, DownloadButton, shortDate } from '../components/Bits';
 import { useApi, ApiGate } from '../api/useApi.jsx';
@@ -52,7 +53,11 @@ export default function DashboardPage() {
     const v = Number(k.value) || 0;
     return { ...k, icon, tint, color, bar: color, frac: `${v}/${totalTasks}`, fill: totalTasks ? (v / totalTasks) * 100 : 0 };
   });
-  const actives = live?.activeProjects ?? [];
+  const activesRaw = live?.activeProjects ?? [];
+  const idKey = activesRaw.map((p) => p.id).join(',');
+  const pstats = useApi(async () => (activesRaw.length ? loadStats(activesRaw.map((p) => p.id)) : {}), {}, [idKey]);
+  // Use the dashboard item's counts when it has any; otherwise the project's own task statistics.
+  const actives = activesRaw.map((p) => { const st = !p.total ? pstats.data?.[p.id] : null; return st ? { ...p, done: st.done, total: st.total } : p; });
   const files = live?.recentFiles ?? [];
   const tasks = live?.taskRows ?? [];
   const members = live?.teamMembers ?? [];

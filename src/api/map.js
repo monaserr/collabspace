@@ -65,6 +65,7 @@ export function mapTask(t, i = 0) {
     status: t.status ?? 'todo',
     createdAt: t.created_at ?? null,
     completedAt: t.completed_at ?? null,
+    updatedAt: t.updated_at ?? null,
     assigneeId: t.assigned_to ?? t.assignee?.id ?? null,
   };
 }

@@ -61,7 +61,7 @@ export default function Reports() {
         <div className="card chart-card">
           <div className="row-between"><h3 className="card-title">Task Completion Time vs Deadline</h3></div>
           {charts ? <ColumnChart points={charts.onTime} colors={['#005AFB']} fixedTop={100} showValues={false} label="Tasks completed on or before their deadline, % per month" empty="No tasks yet." /> : histNote}
-          <p className="muted rp-note">% of tasks completed on or before their due date, per month ({year}, by completion date){ts?.on_time_completion_rate != null ? ` · overall ${pct(ts.on_time_completion_rate)}` : ''}</p>
+          <p className="muted rp-note">% of tasks completed on or before their due date, per month ({year}, by completion date, or last update when none){ts?.on_time_completion_rate != null ? ` · overall ${pct(ts.on_time_completion_rate)}` : ''}</p>
         </div>
         <div className="card chart-card">
           <div className="row-between">

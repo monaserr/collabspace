@@ -13,6 +13,7 @@ import { useApi, ApiGate } from '../api/useApi.jsx';
 import { getProjectTeams, listFiles, uploadFile, listAllProjects, getKanban } from '../api/resources';
 import { arr, mapTeam, mapFileItem, formatDateTime, mapProject, mapKanban } from '../api/map';
 import { Plus, MoreVertical } from 'lucide-react';
+import { loadStats } from '../api/stats';
 import { useOverview } from '../components/OverviewChart';
 import './ProjectDetail.css';
 
@@ -33,7 +34,10 @@ function Overview() {
   const projList = useApi(async () => (await listAllProjects()).map(mapProject), []);
   const proj = projList.data?.find((p) => String(p.id) === String(id));
   const known = !board.loading && !board.error;
-  const st = known ? countsOf(board.data) : null;
+  const bst = known ? countsOf(board.data) : null;
+  const ostat = useApi(async () => (await loadStats([id]))[id], null, [id]);
+  // Kanban counts when the board has tasks; otherwise the project's own task statistics (GET /projects/{id}/overview).
+  const st = bst && bst.total > 0 ? bst : (ostat.data ?? bst);
   const dash = '—';
   const ovChart = useOverview(projList.data?.map((p) => ({ id: p.id, name: p.name })) ?? [], Number(id));
   const members = (proj?.members || []);
@@ -250,7 +254,9 @@ export default function ProjectDetail() {
   const proj = liveList.data?.find((p) => String(p.id) === String(id));
   const board = useBoard(id);
   const name = proj?.name ?? 'Project';
-  const rate = !board.loading && !board.error ? countsOf(board.data).rate : null;
+  const ostat = useApi(async () => (await loadStats([id]))[id], null, [id]);
+  const bc = !board.loading && !board.error ? countsOf(board.data) : null;
+  const rate = bc && bc.total > 0 ? bc.rate : (ostat.data ? ostat.data.rate : (bc ? bc.rate : (proj?.progress != null ? Math.round(Number(proj.progress)) : null)));
   return (
     <div className="page">
       <div className="alpha-head">
