@@ -1,0 +1,30 @@
+/* Modals - overlay frames: New Project / Create Task / Add Meeting */
+.md-backdrop { position: fixed; inset: 0; background: rgba(0, 7, 18, 0.45); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+.md-card { width: 520px; max-width: 100%; background: #fff; border-radius: 18px; padding: 24px 26px; max-height: 90vh; overflow-y: auto; }
+.md-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.md-head h3 { margin: 0; font-size: 19px; font-weight: 700; color: var(--ink-strong); }
+.md-close { background: none; border: 0; color: var(--ink); cursor: pointer; padding: 4px; }
+.md-form { display: flex; flex-direction: column; gap: 14px; }
+.md-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.md-field { position: relative; display: flex; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; background: #fff; }
+.md-field input, .md-field select, .md-field textarea { flex: 1; border: 0; outline: none; background: transparent; padding: 15px 0 13px; font-size: 13.5px; color: var(--ink); font-family: inherit; }
+.md-field select { appearance: none; }
+.md-field textarea { resize: vertical; }
+.md-float { position: absolute; top: -8px; left: 12px; background: #fff; padding: 0 6px; font-size: 11px; color: var(--muted); }
+.md-field-icon { color: var(--muted); margin-right: 8px; flex: none; }
+.md-field-icon.right { margin: 0 0 0 8px; }
+
+.md-guests input { padding-right: 70px; }
+.md-add { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: #27272B; color: #fff; border: 0; border-radius: 99px; padding: 7px 16px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.md-chips { display: flex; gap: 6px; margin-top: -4px; }
+.md-chips img { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); object-fit: cover; }
+
+.md-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.md-drop { display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px dashed #C9CDD1; border-radius: 12px; padding: 26px 12px; color: var(--muted); font-size: 12.5px; cursor: pointer; }
+.md-submit { border: 0; background: var(--blue); color: #fff; border-radius: 12px; padding: 13px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.md-back { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 13px 18px; font-size: 14px; font-weight: 500; cursor: pointer; }
+.md-back:hover { background: #F3F5F7; }
+.md-submit:disabled { opacity: .55; cursor: not-allowed; }
+/* Inline server error inside create modals; keeps the modal open on failure. */
+.md-error { color: var(--red, #D64545); font-size: 13px; margin: 4px 0 0; }

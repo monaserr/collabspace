@@ -1,0 +1,95 @@
+/* Phone layouts (<= 640px). Desktop frames are untouched: every rule is inside this query. */
+@media (max-width: 640px) {
+  /* Chats: list on top, thread below; smaller type */
+  .page.chats-page { display: flex !important; flex-direction: column; height: calc(100dvh - var(--nav-h, 110px)) !important; min-height: 0; padding: 12px 0 0 !important; overflow-y: auto !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .page.chats-page > * { flex-shrink: 0; }
+  .card.chat-list { height: auto !important; overflow: visible !important; }
+  .card.chat-list { border-right: 0 !important; padding: 8px 16px 16px !important; min-height: 0 !important; }
+  .chat-list-head .page-title { font-size: 30px !important; }
+  .chat-list .chat-section { font-size: 18px !important; }
+  .chat-list .chat-section:last-of-type, .chat-list .chat-recent { font-size: 22px !important; }
+  .chat-list .chat-item { padding: 10px 4px !important; }
+  .chat-list .chat-item-text strong { font-size: 17px !important; }
+  .chat-list .chat-item-text .chat-sub { font-size: 13px !important; }
+  .chats-page .chat-main.card { min-height: 360px !important; }
+  .chats-page .chat-main.card:has(.chat-open) { min-height: 70vh !important; }
+  .chats-page.has-active > .chat-list { display: none !important; }
+  .chats-page.has-active .chat-main.card { min-height: calc(100vh - 130px) !important; }
+  .chat-back { display: inline-flex !important; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; background: var(--bg); border-radius: 50%; font-size: 20px; margin-right: 8px; cursor: pointer; flex: none; }
+  .chats-page:not(.has-active) .chat-main.card { display: none !important; }
+  .select-chat { font-size: 18px !important; }
+
+  /* Projects table: keep Name, Deadline, Priority */
+  .pj-table th:nth-child(2), .pj-table td:nth-child(2),
+  .pj-table th:nth-child(4), .pj-table td:nth-child(4),
+  .pj-table th:nth-child(5), .pj-table td:nth-child(5),
+  .pj-table th:nth-child(6), .pj-table td:nth-child(6) { display: none !important; }
+  .pj-table-wrap, .pj-table-wrap .table-card { overflow-x: visible !important; }
+  .pj-table { min-width: 0 !important; table-layout: auto; }
+  .pj-table th, .pj-table td { padding-left: 10px !important; padding-right: 10px !important; }
+  .alpha-head { flex-direction: column !important; align-items: stretch !important; gap: 12px; }
+  .due-card { width: 100% !important; box-sizing: border-box; }
+  .due-dates { flex-wrap: wrap; gap: 4px 12px; }
+
+  /* Project detail */
+  .alpha-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .alpha-chart-card, .alpha-col .card { min-width: 0; }
+  .pd-grid { grid-template-columns: 1fr 1fr !important; gap: 14px !important; }
+
+  /* Settings + Profile */
+  .settings-grid, .form-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
+  .settings-grid > * { min-width: 0; }
+
+  .kanban { grid-template-columns: repeat(4, 82vw) !important; gap: 14px !important; scroll-snap-type: x mandatory; }
+  .kanban-col { scroll-snap-align: start; min-height: 0 !important; }
+
+  /* Reports: one column */
+  .reports-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .reports-grid .card h3, .reports-grid .card-title { font-size: 20px !important; }
+
+  /* Charts keep a readable height */
+  .areachart { height: 190px !important; }
+  .db-card, .card { min-width: 0; }
+}
+
+@media (max-width: 640px) { .task-top strong { word-break: normal; overflow-wrap: anywhere; } .task-card { min-width: 0; } }
+
+@media (max-width: 640px) {
+  .page.meeting-room { padding-left: 16px !important; padding-right: 16px !important; box-sizing: border-box; max-width: 100vw; overflow-x: hidden; }
+  .meeting-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; }
+  .meeting-meta { flex-wrap: wrap !important; gap: 8px 14px !important; }
+  .meeting-left, .meeting-grid > * { min-width: 0; max-width: 100%; }
+  .video-still { width: 100% !important; max-width: 100%; }
+  .key-points, .card.gray-panel, .card.transcripts { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 640px) {
+  .db-row2 > .db-card, .db-row3 > .db-card, .db-kpis > .db-card { height: auto !important; overflow: visible !important; }
+  .db-kpis > .db-card { min-height: 130px; }
+  .db-kpi-head { flex-wrap: nowrap !important; gap: 8px; align-items: flex-start !important; }
+  .db-kpi-label { flex: 1; min-width: 0; font-size: 13px !important; }
+}
+
+/* Profile on narrow screens: identity row, stats, task columns and file cards fit the viewport */
+@media (max-width: 640px) {
+  .pf { padding: 16px 16px 32px !important; }
+  .pf-head { flex-wrap: wrap; align-items: center !important; gap: 12px; }
+  .pf-avatar { width: 64px !important; height: 64px !important; }
+  .pf-id { margin-top: 0 !important; min-width: 0; }
+  .pf-id h1, .pf-id h2 { font-size: 22px !important; }
+  .pf-stats { margin-left: 0; width: 100%; gap: 12px; }
+  .pf-stat { flex: 1; min-width: 0 !important; gap: 12px; padding: 12px 14px; }
+  .pf-stat-icon { width: 38px; height: 38px; }
+  .pf-tabs { gap: 18px; }
+  .pf-tasks, .pf-files { grid-template-columns: 1fr !important; gap: 12px !important; }
+  .pf-filecard { min-width: 0; padding: 14px !important; }
+  .pf-file-text { min-width: 0; overflow-wrap: anywhere; }
+  .pf-file-text strong { font-size: 14px !important; }
+  .ai-linkcard { width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
+  .ai-linkcard-url { flex-wrap: wrap; gap: 4px; }
+}
+
+/* Phone: the header wraps to two rows, so page heights follow the measured header (--nav-h, set by TopNav) instead of the desktop 71px. */
+@media (max-width: 720px) {
+  .page, .pf, .db, .ai, .meetings-page, .page:has(.alpha-grid), .page:has(.team-cols), .page:has(.files-grid) { height: calc(100dvh - var(--nav-h, 71px)); }
+}

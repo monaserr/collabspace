@@ -1,0 +1,211 @@
+/* Profile page - matches the PDF Profile-overview / Profile-tasks / Profile-files frames */
+.pf { padding: 24px 32px; display: flex; flex-direction: column; gap: 18px; }
+.pf-head { display: flex; align-items: center; gap: 16px; }
+.pf-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; }
+.pf-id h2 { margin: 0; font-size: 26px; font-weight: 700; color: var(--ink-strong); }
+.pf-id p { margin: 6px 0 0; display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; }
+.pf-dot { margin: 0 2px; }
+.pf-stats { margin-left: auto; display: flex; gap: 16px; }
+/* PDF stat card: label top-left, big value below, tinted icon circle on the right */
+.pf-stat { display: flex; align-items: center; gap: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 22px; min-width: 220px; }
+.pf-stat-icon { width: 48px; height: 48px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+.pf-stat-text small { display: block; color: var(--ink); font-size: 13px; margin-bottom: 6px; }
+.pf-stat-text strong { font-size: 30px; font-weight: 700; color: var(--ink-strong); }
+
+.pf-tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--line); }
+.pf-tabs button { background: none; border: 0; padding: 10px 2px; font-size: 13.5px; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+.pf-tabs button.active { color: var(--blue); font-weight: 600; border-bottom-color: var(--blue); }
+
+/* Overview: single-column flow (About, then Recent Activates) */
+.pf-overview { display: flex; flex-direction: column; gap: 22px; }
+.pf-block h3 { margin: 0 0 10px; font-size: 18px; font-weight: 700; color: var(--ink-strong); }
+.pf-block p { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--ink); max-width: 760px; }
+.pf-activity { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 13.5px; }
+.pf-activity-text { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
+.pf-doc { color: var(--yellow); }
+.pf-activity small { color: var(--muted); }
+
+/* Tasks: To do / Done columns with per-row bars */
+.pf-tasks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.pf-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0 0 12px; overflow: hidden; }
+.pf-col-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
+.pf-col-head.todo { background: #ECECEE; }
+.pf-col-head.done { background: #E4F4E5; }
+.pf-col-head h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink-strong); }
+.pf-col-head.done h3 { color: #1F9D55; }
+.pf-col-head span { font-size: 12.5px; color: var(--muted); }
+.pf-col-sub { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding: 12px 16px 8px; }
+.pf-taskrow { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; padding: 10px 16px; font-size: 13.5px; color: var(--ink); }
+.pf-taskname { grid-column: 1; }
+.pf-taskbar { grid-column: 1; height: 3px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.pf-taskbar i { display: block; height: 100%; background: var(--blue); border-radius: 99px; }
+.pf-taskrow.done .pf-taskbar i { background: var(--green); }
+.pf-check { grid-column: 2; grid-row: 1 / span 2; color: var(--green); }
+
+/* Files: 3-column card grid like the project Files tab */
+.pf-files { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pf-filecard { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.pf-file-text { display: flex; flex-direction: column; font-size: 12px; flex: 1; }
+.pf-file-text strong { color: var(--ink-strong); font-size: 13px; }
+.pdf-ico { background: #FEECEA; color: var(--red); font-size: 10px; font-weight: 700; padding: 8px 6px; border-radius: 6px; }
+
+/* PDF header: verified badge on the big avatar */
+.pf-ava-wrap { position: relative; display: inline-flex; flex: none; }
+.pf-ava-badge { position: absolute; right: -1px; bottom: 2px; color: var(--blue); background: var(--surface); border-radius: 50%; }
+
+/* PDF Profile-overview geometry */
+.pf-head { align-items: flex-start; }
+.pf-id { margin-top: 22px; }
+.pf-activity { font-size: 15px; padding: 12px 0; max-width: 758px; }
+.pf-block p { font-size: 15px; }
+/* header geometry to design frame */
+.pf-avatar { width: 92px; height: 92px; }
+.pf-ava-wrap { margin-top: 9px; }
+.pf-id { margin-top: 17px; }
+.pf-id h2 { font-size: 30px; }
+.pf-id p { font-size: 15px; margin-top: 16px; }
+.pf-stat { position: relative; flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 122px; min-width: 300px; gap: 0; }
+.pf-stat-icon { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); }
+/* */
+.pf-stat { min-height: 86px; }
+.pf-stat-text { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+.pf-overview { gap: 35px; }
+.pf-activity { padding: 11px 0; }
+.pf-id p svg { width: 16px; height: 16px; }
+/* */
+.pf-stat-text { flex: 1; }
+.pf-stats { margin-top: -9px; }
+.pf-activity { padding: 5px 0; }
+.pf-block h3 { margin-bottom: 20px; }
+/* */
+.pf-stat { min-height: 0; padding: 16px 22px 24px; }
+.pf-stat-text strong { display: block; margin-top: 38px; }
+.pf-overview { gap: 45px; }
+.pf-activity { max-width: 774px; }
+/* */
+.pf-block p { font-size: 16px; }
+.pf-tabs { margin-bottom: 17px; }
+/* */
+.pf-block h3 { font-size: 23px; }
+.pf-overview { gap: 35px; }
+/* tasks tab rhythm */
+.pf-taskrow { padding: 14px 16px; }
+.pf-tasks { margin-top: 14px; }
+/* files tab */
+.pf-file-icon { width: 34px; height: 40px; object-fit: contain; }
+.pf-filecard { padding: 20px 18px; }
+
+.pf { position: relative; padding: 24px 64px; }
+
+/* vertical rhythm to source frame (avatar top 85, tabs 300, About 374) */
+.pf { padding-top: 6px; gap: 14px; }
+.pf-tabs { margin-top: 42px; margin-bottom: 30px; }
+
+/* source header sits much lower (avatar top 143) */
+.pf { padding-top: 60px; }
+.pf-tabs { margin-bottom: 44px; }
+
+/* pull tabs/About up 50px to source */
+.pf-tabs { margin-top: 20px; margin-bottom: 16px; }
+
+/* source activity rows ~29px apart */
+.pf-activity { padding: 9px 0; }
+.pf-stat-text strong { font-size: 34px; }
+
+/* parent-reviewed overview corrections */
+.pf-id p { font-size: 16px; }
+.pf-tabs { border-bottom: 0; gap: 40px; }
+.pf-tabs button { font-size: 15px; }
+.pf-stat-icon { width: 64px; height: 64px; }
+.pf-stat-icon svg { width: 26px; height: 26px; }
+.pf-overview { gap: 22px; }
+.pf-activity { font-size: 16px; max-width: 745px; }
+
+/* source task row pitch ~60px */
+.pf-taskrow { padding: 20px 16px; }
+
+/* source download icon is dark, not muted */
+.pf-filecard > svg { color: var(--ink-strong); width: 18px; height: 18px; }
+
+/* parent measurements (native px) */
+.pf-tasks { gap: 48px; }
+.pf-col-head { padding: 22px 16px; }
+.pf-col-head h3 { font-size: 19px; }
+.pf-col-sub { font-size: 14px; }
+.pf-id p { font-size: 18px; }
+.pf-tabs { gap: 60px; }
+.pf-tabs button { font-size: 17px; }
+.pf-overview { gap: 65px; }
+
+/* header grew with larger type; rebalance overview gap */
+.pf-overview { gap: 14px; }
+
+/* consolidated profile residuals (parent 14:54) */
+.pf-files { gap: 32px; }
+.pf-filecard { border-color: #C7C9CE; }
+.pf-file-text strong { font-weight: 500; font-size: 15px; }
+.pf-file-text { font-size: 13px; }
+.pf-overview .pf-block:last-child h3 { font-size: 24px; font-weight: 600; }
+
+
+/* source Profile-files rows: card h86 + gap 20 (pitch 106);
+   build was h90 + gap 32 (pitch ~125). */
+.pf-files { gap: 20px; }
+.pf-filecard { padding-top: 14px; padding-bottom: 14px; }
+
+/* two-class selector - base.css .card bundles after page CSS and
+   would otherwise win the padding tie. Card height target 86 (padding 18). */
+.pf-files .pf-filecard { padding-top: 18px; padding-bottom: 18px; }
+
+/* pitch 106 (card 86 + gap 17). */
+.pf-files { gap: 17px; }
+
+/* (parent 4:02:30): source file-card border sampled #AEAEB2 (base.css
+   .card was winning the border tie - two-class selector), corners ~10px;
+   source text stack: title 17px/26, meta 13px/23, padding 14 top / 0 bottom
+   keeps the 86px box with the taller stack.
+   Source stat cards: h115, no visible border, radius ~20, label 15px from
+   top, value 15px from bottom, icon optically centered, ~14px wider. */
+.pf-files .pf-filecard { padding: 14px 16px 0; border-color: #AEAEB2; border-radius: 10px; }
+.pf-file-text strong { font-size: 17px; line-height: 26px; }
+.pf-file-text { font-size: 13px; line-height: 23px; }
+.pf-stat { height: 115px; box-sizing: border-box; border: none; border-radius: 20px; padding: 15px 29px; gap: 30px; align-items: flex-start; }
+.pf-stat-text { height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+.pf-stat-text small { margin-bottom: 0; }
+.pf-stat-icon { margin-top: 19px; }
+
+/* stats height is now the source's 115px, so the -9px nudge
+   overcorrects - centers realign at margin 0 (stats 131-246 like source).
+   Source stat cards ~310px wide. The supplied FRAMES disagree on
+   tabs-to-content gap: Files has ~19px more air than Tasks - reproduced
+   per-tab, not "fixed" (placeholder inconsistency). */
+.pf-stats { margin-top: 0; }
+.pf-stat { min-width: 310px; }
+.pf-files { margin-top: 19px; }
+
+/* (parent 4:09:09): stat icon is absolutely centered by an older
+   rule; my margin-top pushed it to bottom-right - remove it.
+   Source task bars: track #E6EFFF (sampled), 4px tall, blue fill;
+   name-to-bar spacing widened toward source (~16px below name). */
+.pf-stat-icon { margin-top: 0; }
+.pf-files .pf-filecard { border-radius: 14px; }
+.pf-taskrow { row-gap: 12px; }
+.pf-taskbar { height: 4px; background: #E6EFFF; }
+
+/* source task-row pitch is ~61px (name bands 494/555/601/664) -
+   padding 20px gave ~75px. Sub-header gets more air under the column band. */
+.pf-col-sub { padding-top: 22px; }
+.pf-taskrow { padding: 13px 16px; }
+/* reference: section headings 24px medium, body 15px, rows 14px with 40px pitch */
+.pf-overview .pf-block h3 { font-size: 24px; font-weight: 500; margin: 0 0 12px; }
+.pf-overview .pf-block { margin-top: 22px; }
+.pf-overview .pf-block > p { font-size: 15px; line-height: 1.55; max-width: 760px; color: var(--ink-strong); }
+.pf-overview .pf-activity { font-size: 14px; padding: 9px 0; max-width: 760px; }
+.pf-overview .pf-activity small { font-size: 13px; }
+.pf-id p { font-size: 18px; }
+.pf-overview .pf-block { margin-top: 22px; }
+.pf-col-head h3 { font-size: 20px; font-weight: 500; }
+.pf-col-head span { font-size: 13px; font-weight: 600; color: var(--ink-strong); }
+.pf-col-head.done span { color: #1F9D55; }
+.pf-col-sub { font-size: 12px; padding-top: 22px; }
+.pf-taskname { font-size: 13px; }

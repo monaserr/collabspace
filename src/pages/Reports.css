@@ -1,0 +1,41 @@
+.reports-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.kpi { display: flex; flex-direction: column; gap: 6px; }
+.kpi-label { margin: 0; color: var(--ink-strong); font-weight: 500; font-size: 15px; }
+.kpi-value { margin: 0; font-size: 34px; font-weight: 600; color: var(--ink-strong); }
+.delta { margin: 0; font-size: 12px; }
+.delta.up { color: var(--green); }
+.delta.down { color: var(--red); }
+.chart-card { grid-column: span 1; }
+.reports-grid .chart-card { grid-column: span 1; }
+.chart { width: 100%; height: auto; }
+.report-form { display: flex; flex-direction: column; gap: 12px; }
+.date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.date-field { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.date-field input { border: none; outline: none; width: 100%; }
+.report-submit { align-self: flex-end; }
+@media (min-width: 900px) {
+  .reports-grid { grid-template-columns: repeat(6, 1fr); }
+  .kpi { grid-column: span 2; }
+  .chart-card { grid-column: span 3 !important; }
+}
+
+/* design "Reports" frame details */
+.reports-grid .filter-btn { border: 0; background: transparent; padding: 0; font-size: 13px; color: var(--ink-strong); gap: 4px; }
+.reports-grid .ai-ico { color: #005AFB; }
+.reports-grid .kpi-label { font-size: 18px; }
+.reports-grid .kpi-value { font-size: 48px; line-height: 1.05; }
+.reports-grid .kpi { gap: 20px; }
+.reports-grid .kpi-label { font-size: 22px; font-weight: 400; }
+.reports-grid .kpi { gap: 24px; }
+.reports-grid .card-title { font-size: 22px; font-weight: 500; }
+.reports-grid .chart-card .chart { margin-top: 46px; }
+
+.reports-page { position: relative; }
+
+/* source form controls are taller; Submit is a pill. */
+.report-form .field { min-height: 52px; font-size: 14.5px; }
+.btn-primary.report-submit { border-radius: 999px; padding: 12px 26px; }
+.ai-text-mark { display: inline-flex; align-items: flex-start; gap: 1px; color: #005AFB; font-size: 22px; font-weight: 500; line-height: 1; }
+.ai-text-mark svg { margin-top: -2px; }
+.report-form .field { min-height: 48px; border: 1px solid #B8BCC4; border-radius: 16px; font-size: 16px; }
+.report-form select.field { appearance: auto; }

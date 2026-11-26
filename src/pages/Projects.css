@@ -1,0 +1,37 @@
+/* All Projects - matches the PDF frame: title row, toolbar, white row pills */
+.pj-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.toolbar { display: flex; gap: 12px; margin-bottom: 20px; }
+.toolbar-search { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; color: var(--muted); width: 320px; }
+.toolbar-search input { border: none; outline: none; width: 100%; background: transparent; }
+.toolbar-end { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }
+/* PDF pill-style dropdown buttons */
+.dd-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line-strong, #D8DCE1); border-radius: 999px; padding: 10px 18px; font-size: 13.5px; color: var(--ink-strong); cursor: pointer; }
+
+.pj-table { width: 100%; border-collapse: separate; border-spacing: 0 12px; }
+.pj-table th { text-align: left; font-size: 14px; font-weight: 700; color: var(--ink-strong); padding: 0 18px 6px; }
+.pj-table td { background: var(--surface); padding: 14px 18px; font-size: 13.5px; color: var(--ink); }
+.pj-table tbody td:first-child { border-radius: 14px 0 0 14px; }
+.pj-table tbody td:last-child { border-radius: 0 14px 14px 0; }
+.pj-name { display: inline-flex; align-items: center; gap: 12px; }
+.pj-ico { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.proj-link { color: var(--ink-strong); font-weight: 500; text-decoration: none; }
+.proj-link:hover { color: var(--blue); }
+.pj-active { color: #F2527D; font-weight: 500; }
+.pj-done { color: #16A34A; font-weight: 500; }
+.files-cell { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+.files-cell svg { color: #E0A300; }
+
+@media (max-width: 720px) {
+  .toolbar { flex-wrap: wrap; }
+  .toolbar-search { width: 100%; }
+  .toolbar-end { margin-left: 0; }
+  .pj-table-wrap { overflow-x: auto; }
+  .pj-table { min-width: 820px; }
+}
+/* match design frame geometry */
+.pj-head { margin-bottom: 34px; }
+.pj-head .page-title { font-size: 30px; }
+.toolbar { margin-bottom: 26px; }
+.pj-table th { padding-bottom: 26px; }
+.pj-table td { padding-top: 12px; padding-bottom: 12px; }
+.page:has(.pj-table) { padding-top: 50px; }

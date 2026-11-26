@@ -1,0 +1,139 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* Base layout shared by every screen: page background, top navbar, cards, chips. */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif; /* bundled below - no network dependency */
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; font-size: inherit; }
+a { color: var(--blue); text-decoration: none; }
+
+.page { max-width: 1440px; margin: 0 auto; padding: 25px 64px 48px; }
+.page-title { color: var(--ink-strong); font-size: 28px; font-weight: 600; margin: 0 0 20px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+}
+.card-title { color: var(--ink-strong); font-size: 16px; font-weight: 600; margin: 0 0 12px; }
+
+.btn-primary {
+  background: var(--blue); color: #fff; border: none;
+  border-radius: 10px; padding: 10px 18px; font-weight: 500; font-size: 14px;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-dashed {
+  width: 100%; background: transparent; border: 1.5px dashed var(--blue-100);
+  color: var(--blue); border-radius: 10px; padding: 10px; font-weight: 500;
+}
+
+.chip { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+.chip-green { background: var(--green-soft); color: var(--green); }
+.chip-pink { background: #FDE7F0; color: var(--pink); }
+.chip-critical { background: #F04452; color: #fff; }
+.chip-grey { background: #EEF0F3; color: #5B6270; }
+.chip-red { background: #FEECEA; color: var(--red); }
+.chip-yellow { background: #FDF4E0; color: var(--yellow); }
+.chip-blue { background: var(--blue-soft); color: var(--blue); }
+
+.field {
+  width: 100%; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 14px; color: var(--ink);
+}
+.field::placeholder { color: var(--faint); }
+.field input { border: 0; outline: none; background: transparent; width: 100%; padding: 0; color: var(--ink); }
+
+.avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
+/* Neutral identity placeholder: initials of the real account name, used in live
+   mode when the API has no avatar for the signed-in user (never a stock photo). */
+.avatar-initials { display: inline-flex; align-items: center; justify-content: center;
+  background: var(--blue-soft); color: var(--blue); font-weight: 600; object-fit: unset; }
+.avatar-stack { display: inline-flex; }
+.avatar-stack .avatar { margin-left: -8px; }
+.avatar-stack .avatar:first-child { margin-left: 0; }
+
+.muted { color: var(--muted); }
+
+/* Narrow-viewport fallback: source frames are desktop-only; these rules keep
+   every page usable and readable on small screens without changing desktop fidelity. */
+@media (max-width: 1024px) {
+  .db-kpis { grid-template-columns: repeat(2, 1fr); }
+  .db-row2, .db-row3 { grid-template-columns: 1fr; }
+  .pf-overview, .pf-tasks { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .db { padding: 16px; }
+  .db-kpis { grid-template-columns: 1fr 1fr; }
+  .db-kpi-value { font-size: 18px; }
+  .topnav-inner { flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+  .nav-pills { order: 3; width: 100%; overflow-x: auto; justify-content: flex-start; }
+  .nav-search { display: none; }
+  .page { padding: 16px; }
+  .pf-head { flex-wrap: wrap; }
+  .pf-stats { margin-left: 0; width: 100%; }
+  .md-grid2 { grid-template-columns: 1fr; }
+  .kanban { overflow-x: auto; }
+  .table-card { overflow-x: auto; }
+  .ai { padding: 0 16px; }
+}
+
+@media (max-width: 720px) {
+  .db-kpi { flex-wrap: nowrap; }
+}
+
+/* shared header row: title left, action right */
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+/* App shell: window never scrolls; only inner regions may. Source frames show no window scrollbar. */
+html, body { overflow: hidden; }
+
+/* Each .page scrolls internally (the window itself never scrolls).
+   Scrollbar chrome is hidden everywhere (user direction, Nov 25) but nothing is
+   clipped: wheel, trackpad, touch, keyboard and drag-select scrolling all still work.
+   Pages with their own height/overflow rules (chats, meetings, project detail)
+   keep them via specificity. */
+* { scrollbar-width: none; -ms-overflow-style: none; }
+*::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.page { height: calc(100vh - 71px); overflow-y: auto; box-sizing: border-box; }
+.pf, .db { height: calc(100vh - 71px); overflow-y: auto; box-sizing: border-box; }
+
+/* Loading skeleton shown on a first visit while the page's data is fetched. */
+.skel { display: flex; flex-direction: column; gap: 14px; padding: 8px 0; width: 100%; }
+.skel-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.skel-bar, .skel-box { display: block; height: 16px; border-radius: 8px; background: linear-gradient(90deg, #EEF1F6 25%, #F7F9FC 50%, #EEF1F6 75%); background-size: 200% 100%; animation: skel 1.3s ease-in-out infinite; }
+.skel-box { height: 88px; border-radius: 12px; }
+@keyframes skel { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skel-bar, .skel-box { animation: none; } }
+
+/* Real-data bar chart (Dashboard, Reports). */
+.barchart { display: flex; flex-direction: column; gap: 14px; padding: 8px 0; }
+.bar-row { display: grid; grid-template-columns: minmax(70px, 28%) 1fr auto; align-items: center; gap: 12px; font-size: 13px; }
+.bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-strong); }
+.bar-track { height: 10px; border-radius: 999px; background: #EEF1F6; overflow: hidden; }
+.bar-track i { display: block; height: 100%; border-radius: 999px; }
+.bar-val { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; }
+.bar-empty { padding: 56px 16px; text-align: center; }
+
+/* Shared file-card look (Project Files and Profile Files frames, 1:1 crops): grey 1px border,
+   500-weight 15px name, dark "By"/meta lines, large dark download icon, " • " separator. */
+.card.file-card, .card.pf-filecard { border: 1px solid #A9A9AE; border-radius: 14px; box-shadow: none; }
+.file-text strong, .pf-file-text strong { font-size: 15px; font-weight: 500; color: #000; line-height: 22px; }
+.file-text .muted, .pf-file-text .muted { color: #1D1D1F; font-size: 12.5px; line-height: 20px; }
+.card.file-card .link-btn, .card.pf-filecard .link-btn { color: #1D1D1F; }
+.card.file-card .link-btn svg, .card.pf-filecard .link-btn svg { width: 22px; height: 22px; }

@@ -1,0 +1,211 @@
+.alpha-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.due-card { width: 321px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; padding: 12px 16px; }
+.due-title { color: var(--ink-strong); font-size: 13px; }
+.due-dates { display: flex; justify-content: space-between; }
+.due-dates strong { color: var(--ink-strong); font-weight: 600; }
+.due-bar { height: 4px; border-radius: 99px; background: linear-gradient(to right, var(--blue) 0 58%, var(--blue-soft) 58% 100%); }
+.alpha-tabs { border-bottom: 1px solid var(--line); margin: 8px 0 20px; }
+.alpha-grid { display: grid; grid-template-columns: 861fr 413fr; gap: 35px; align-items: start; }
+.alpha-col { display: flex; flex-direction: column; gap: 35px; }
+.alpha-progress-card { min-height: 353px; }
+.alpha-team-card { min-height: 316px; }
+.alpha-chart-card { min-height: 322px; }
+.progress-counts { display: flex; justify-content: space-between; text-align: center; font-size: 13px; }
+.progress-counts strong { color: var(--ink-strong); }
+.members { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
+.members li { display: flex; align-items: center; gap: 12px; }
+.members .avatar { width: 40px; height: 40px; }
+.members strong { color: var(--ink-strong); font-weight: 500; }
+.pd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 14px; }
+.pd-grid > span { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.pd-text { display: flex; flex-direction: column; gap: 2px; }
+.pd-grid strong { color: var(--ink-strong); }
+.pd-tile { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.pd-tile.blue { background: var(--blue-soft); color: var(--blue); }
+.pd-tile.purple { background: #F3E8F5; }
+.pd-tile.peach { background: #FDEBDD; color: #E8823A; }
+.pd-tile.pink { background: #FDE8EC; color: #D9607A; }
+.pd-tile.gray { background: #EFF1F4; color: #6B7280; }
+.pd-sq { width: 18px; height: 18px; border-radius: 4px; background: #9B4D96; }
+.files-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.files-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.file-card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.pdf-ico-img { width: 33px; height: 40px; flex: none; }
+.file-text { display: flex; flex-direction: column; font-size: 12px; flex: 1; }
+.file-text strong { color: var(--ink-strong); font-size: 13px; }
+/* Alpha/teams frame (181-1982) */
+.team-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: start; }
+.team-col { padding: 0; overflow: hidden; }
+.team-col-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
+.team-pct { font-size: 12px; font-weight: 600; }
+.team-sub { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; margin: 12px 14px 0; }
+.team-row { position: relative; display: flex; align-items: center; gap: 8px; padding: 10px 0 12px; margin: 0 14px; font-size: 13px; }
+.team-row:last-child { margin-bottom: 12px; }
+.team-row .avatar { width: 28px; height: 28px; }
+.team-who { display: flex; flex-direction: column; line-height: 1.25; }
+.team-who .muted { font-size: 11px; }
+.team-tasks { margin-left: auto; font-size: 12px; color: var(--muted); }
+.team-bar { position: absolute; left: 36px; right: 0; bottom: 4px; height: 2px; background: var(--line); border-radius: 2px; }
+.team-bar i { display: block; height: 100%; background: var(--blue); border-radius: 2px; }
+@media (max-width: 900px) { .team-cols { grid-template-columns: 1fr; } }
+.progress-gauge { width: 190px; margin: 0 auto; display: block; }
+.team-ava { position: relative; display: inline-flex; }
+.team-badge { position: absolute; right: -3px; bottom: -3px; color: var(--blue); background: #fff; border-radius: 50%; }
+/* keep the overview gauge design-sized (base .chart is width:100%) */
+.chart.progress-gauge { width: 200px; margin: 0 auto; display: block; }
+
+
+@media (max-width: 900px) {
+  .alpha-grid { grid-template-columns: 1fr; gap: 14px; }
+  .alpha-col { gap: 14px; }
+  .alpha-progress-card, .alpha-team-card, .alpha-chart-card { min-height: 0; }
+  .due-card { width: 100%; }
+}
+
+.gauge-val { text-align: center; font-size: 20px; font-weight: 700; color: var(--ink-strong); margin: 6px 0 2px; }
+.pc-num strong { font-size: 16px; }
+.pc-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+.pc-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.progress-counts { align-items: start; }
+
+/* Source fit: the whole Overview tab must end inside the 1024 frame (no scrollbar) */
+.alpha-tabs { margin-bottom: 6px; }
+
+.alpha-head { margin-bottom: 0; }
+.page:has(.alpha-grid), .page:has(.team-cols), .page:has(.files-grid) { height: calc(100vh - 72px); overflow-y: auto; box-sizing: border-box; }
+/* source vertical placement — description top y268, bottoms y972 */
+.page:has(.alpha-grid) { padding-top: 46px; }
+.alpha-grid > .alpha-left > .card:first-child { min-height: 108px; }
+.alpha-chart-card { min-height: 322px; }
+.card.product-details { min-height: 204px; }
+
+/* source alpha overview filters are large, gray, chevron-first */
+.alpha-chart-card .row-between .db-dropdown { font-size: 18px; font-weight: 400; color: #6B7280; gap: 14px; }
+/* lower overview match to design frame */
+.alpha-grid .card-title { font-size: 20px; }
+.alpha-team-card { padding-left: 16px; padding-right: 16px; }
+.alpha-team-card .card-title .muted { margin-left: 8px; }
+.alpha-team-card .members { gap: 22px; }
+.alpha-team-card .members .avatar { width: 34px; height: 34px; }
+.alpha-team-card .members strong { font-weight: 400; font-size: 14px; }
+.alpha-team-card .members .muted { font-size: 11px; }
+.pd-grid { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+.progress-counts { margin-top: 58px; }
+.alpha-progress-card { padding-bottom: 0; }
+.alpha-progress-card .gauge-val { margin-top: 22px; }
+/* design: leader badge on first member avatar */
+.alpha-team-card .members li { position: relative; }
+.alpha-team-card .members li:first-child .avatar { box-shadow: 0 0 0 2px #fff; }
+.alpha-team-card .members li:first-child::before {
+  content: ''; position: absolute; left: 22px; top: -2px; width: 14px; height: 14px;
+  border-radius: 50%; background: #2E7CF6; border: 2px solid #fff; z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-size: 8px; background-position: center; background-repeat: no-repeat;
+}
+
+/* structural fixes from parent review (alpha frames) */
+/* base .card loads after page css and was overriding gray task cards + team-col padding */
+.card.task-card { background: var(--bg); border: 0; }
+.card.team-col { padding: 0; overflow: hidden; min-height: 600px; }
+/* Alpha/Tasks: tinted band inside the white enclosure, gray cards, taller Add Task */
+.alpha-body { padding: 0; overflow: hidden; }
+.alpha-band { margin: 0 0 14px; padding: 20px 16px; border-radius: 0; }
+.alpha-body .btn-dashed { width: calc(100% - 28px); margin: 0 14px; height: 44px; }
+.alpha-body .task-card { margin: 0 14px; }
+.alpha-body .task-card:last-child { margin-bottom: 14px; }
+/* Alpha/Teams: full-width tinted head, inline name+role, bigger avatars, full-width bar */
+.team-col-head { padding: 16px; }
+.team-col-head strong { font-size: 15px; }
+.team-row { padding: 12px 0 18px; gap: 12px; }
+.team-row .avatar { width: 40px; height: 40px; }
+.team-who { flex-direction: row; align-items: baseline; gap: 8px; }
+.team-who strong { font-weight: 400; font-size: 14px; }
+.team-who .muted { font-size: 12px; }
+.team-bar { left: 0; right: 0; bottom: 6px; height: 3px; }
+.team-badge { width: 16px; height: 16px; }
+/* Alpha/Files + shared alpha header: source type is larger, borders clearer */
+.alpha-head h1.page-title { font-size: 32px; }
+.alpha-tabs .tab { font-size: 15px; padding: 10px 4px; }
+.card.file-card { border-color: #D8DBE2; padding: 18px 16px; }
+.file-text { font-size: 12.5px; }
+.file-text strong { font-size: 14px; }
+/* keep name+role on one line inside the narrow team column */
+.team-row { margin: 0 12px; gap: 10px; }
+.team-who { gap: 6px; white-space: nowrap; }
+.team-who strong { font-size: 13px; }
+.team-who .muted { font-size: 11px; }
+.team-tasks { font-size: 11.5px; }
+.alpha-body { gap: 20px; }
+.alpha-body .task-card:last-child { margin-bottom: 20px; }
+/* source-measured refinements */
+.card.team-col { min-height: 0; } /* source cards end by row count, not uniform height */
+.team-bar { left: 52px; } /* track starts beside avatar, under the name */
+.files-row, .files-grid { gap: 28px 24px; }
+.file-text strong { font-size: 15px; }
+.alpha-body .task-card { padding: 22px 18px; gap: 18px; }
+/* alpha tab active state (blue text + underline per source frames) */
+.alpha-tabs .tab.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+
+/* source Alpha-Files rows share the same 106px pitch (h86 + gap 20). */
+.files-row, .files-grid { gap: 20px 24px; }
+.card.file-card { padding: 16px; }
+
+/* Alpha-Files vertical anchors measured from the source frame:
+   Recent Files heading y267-284 (font 24), its cards at 318; All Files at
+   465 with cards at 520; card height 86 (padding 19) and pitch 106. */
+.files-h { margin-top: 6px !important; }
+.files-row { margin-top: 15px; }
+.card.file-card { padding: 19px 16px; }
+
+/* +17px between Recent heading and its cards; grid pitch 106. */
+.files-row { margin-top: 32px; }
+.files-row, .files-grid { gap: 17px 24px; }
+
+/* (parent 4:02:30): same source card treatment as Profile-files
+   (border #AEAEB2, radius 10, title 17/26, meta 13/23); Upload File pill. */
+.card.file-card { padding: 14px 16px 0; border-color: #AEAEB2; border-radius: 10px; }
+.file-text strong { font-size: 17px; line-height: 26px; }
+.file-text { font-size: 13px; line-height: 23px; }
+.files-allhead .btn-primary { border-radius: 999px; }
+
+/* (parent 4:09:09): source Alpha filenames are medium weight. */
+.file-text strong { font-weight: 500; }
+.progress-counts > span { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+/* Measured against the 1440x1024 Figma frames (1:1 crops): shared project header. */
+.pd-crumb.breadcrumb { display: flex; align-items: center; gap: 12px; margin: 0 0 9px; font-size: 15px; line-height: 20px; color: #6B7280; }
+.pd-crumb.breadcrumb strong { font-weight: 400; color: var(--ink-strong); }
+.pd-crumb .crumb-sep { color: var(--ink-strong); font-size: 20px; line-height: 1; }
+.alpha-head h1.page-title { display: flex; align-items: center; gap: 12px; line-height: 40px; }
+.alpha-head h1.page-title .chip { font-size: 14px; padding: 4px 12px; font-weight: 400; line-height: 20px; }
+nav.tabs.alpha-tabs { border-bottom: 0; display: flex; gap: 31px; margin: 12px 0 33px; }
+nav.tabs.alpha-tabs .tab { font-size: 17px; line-height: 24px; padding: 11px 16px 10px; border-bottom: 2px solid transparent; font-weight: 400; color: #4B5563; }
+nav.tabs.alpha-tabs .tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+.alpha-body .btn-dashed { height: 40px; font-size: 15px; border: 1.5px dashed var(--blue); border-radius: 999px; }
+.alpha-band { min-height: 60px; box-sizing: border-box; padding: 0 16px; align-items: center; }
+.alpha-band .kanban-dot { background: #6837A4; }
+.page:has(.alpha-head) { padding-top: 36px; }
+.alpha-head { height: 81px; box-sizing: border-box; overflow: visible; }
+nav.tabs.alpha-tabs { margin-top: 0; }
+.alpha-band { margin-bottom: 0; }
+/* font sizes measured from text widths in the 1440 Figma frame */
+.pd-crumb.breadcrumb { font-size: 14px; }
+nav.tabs.alpha-tabs .tab { font-size: 16px; }
+.alpha-head h1.page-title .chip { font-size: 13px; }
+.alpha-band { font-size: 10.5px; font-weight: 700; gap: 5px; }
+.alpha-band .kanban-dot { width: 6px; height: 6px; }
+.alpha-body .btn-dashed { font-size: 14px; }
+.alpha-body .task-top { font-size: 12px; }
+.alpha-body .task-desc { font-size: 11px; }
+.alpha-body .btn-dashed { width: calc(100% - 38px); margin: 0 19px; }
+.alpha-body .task-card { margin: 0 19px; padding: 16px; min-height: 166px; box-sizing: border-box; border-radius: 16px; }
+.alpha-body { gap: 18px; }
+.alpha-body .task-card .task-meta { margin-top: auto; }
+.alpha-body .task-desc { color: #374151; }
+.alpha-body { border-radius: 16px; overflow: hidden; }
+.alpha-band { border-radius: 16px 16px 0 0; }
+.alpha-kebab { margin-left: auto; border: 0; background: transparent; color: #111; cursor: pointer; display: inline-flex; padding: 4px; }
+.due-dates strong { font-weight: 400; } .due-card { padding-top: 8px; }
+.alpha-kebab:disabled { cursor: default; }
+.due-card { padding: 8px 10px 10px; gap: 4px; font-size: 12px; } .due-card .muted { color: var(--ink-strong); } .due-title { font-size: 14px; margin-bottom: 2px; }
+.due-card { padding: 6px 10px 8px !important; min-height: 0; }

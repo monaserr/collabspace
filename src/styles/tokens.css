@@ -1,0 +1,24 @@
+/* Design tokens measured from the CollabSpace final Figma frames (Nov 2026).
+   Values are pixel-sampled from the hi-fi screens, not from the case-study captions:
+   the case study writes Primary #005AFE / Background #F6FBFA, but the shipped frames
+   render #005AFB and #F6F8FA. Font: Inter (Regular/Medium/SemiBold per source). */
+:root {
+  --blue: #005AFB;
+  --blue-dark: #0052E4;
+  --blue-soft: #E6EFFF;
+  --blue-100: #B0CCFE;
+  --bg: #F6F8FA;
+  --surface: #FFFFFF;
+  --ink: #27272B;        /* body text (gray-500, source Secondary) */
+  --ink-strong: #000712; /* page titles, measured near-black */
+  --muted: #6E6E71;      /* gray-300 */
+  --faint: #9C9C9D;      /* gray-200 */
+  --line: #E9E9EA;       /* gray-50 borders */
+  --pink: #FA2B75;       /* "active" status, measured */
+  --green: #22C55E;      /* done/low status (green scale unlabeled in source; verify per frame) */
+  --green-soft: #EAF6EA; /* completion chip bg, measured */
+  --red: #F04438;        /* high priority (verify per frame) */
+  --yellow: #F2B02E;     /* medium priority (verify per frame) */
+  --radius: 12px;
+  --shadow-card: 0 1px 2px rgba(16, 16, 18, 0.04);
+}

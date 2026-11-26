@@ -1,0 +1,97 @@
+.kanban { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; align-items: stretch; }
+.kanban-col { display: flex; flex-direction: column; gap: 0; min-height: 692px; }
+.kanban-body { background: #fff; border: 1px solid var(--line); border-radius: 0 0 16px 16px; padding: 14px; margin-top: -1px; flex: 1; position: relative; display: flex; flex-direction: column; gap: 14px; }
+.kanban-body .btn-dashed { width: 100%; }
+.kanban-head { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 22px 18px; border-radius: 16px 16px 0 0; font-weight: 600; color: var(--ink-strong); font-size: 14px; }
+.kanban-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.kanban-more { margin-left: auto; color: var(--muted); }
+.task-card { background: var(--bg); border: 0; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.task-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; color: var(--ink-strong); font-size: 14.5px; }
+.task-desc { margin: 0; font-size: 13px; line-height: 1.5; }
+.progress-row { display: grid; grid-template-columns: 1fr auto; font-size: 12px; gap: 4px; }
+.progress { grid-column: 1 / -1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.progress > div { height: 100%; background: var(--blue); border-radius: 99px; }
+.task-reviewer { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 12px; }
+.task-reviewer-meta { display: flex; flex-direction: column; font-size: 13px; font-weight: 500; color: var(--ink-strong); }
+.task-reviewer-meta span { font-size: 11px; font-weight: 400; color: var(--faint); }
+.task-reviewer span { color: var(--faint); }
+.task-meta { display: flex; align-items: center; gap: 14px; }
+.task-meta .avatar-stack .avatar { width: 26px; height: 26px; }
+.task-meta .meta-item { margin-left: auto; }
+.task-meta .meta-item + .meta-item { margin-left: 0; }
+.meta-item { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; }
+
+
+/* Source frame: toolbar sits lower and columns begin at y243 */
+.tasks-page .toolbar { padding-top: 13px; margin-bottom: 8px; }
+.tasks-page .toolbar .toolbar-search input, .tasks-page .toolbar .filter-btn { height: 44px; }
+
+/* source toolbar controls are compact pills */
+.tasks-page .toolbar-search { background: #F1F2F6; border: 0; border-radius: 999px; height: 44px; padding: 0 18px; width: 300px; box-sizing: border-box; }
+.tasks-page .toolbar .dd-btn, .tasks-page .filter-btn { border: 1px solid #D8DAE0; border-radius: 12px; height: 44px; padding: 0 16px; background: #fff; font-size: 14.5px; color: var(--ink-strong); display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; }
+.tasks-page .toolbar .btn-primary { border-radius: 10px; height: 44px; padding: 0 20px; font-size: 14.5px; display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; }
+/* source-measured tasks fidelity */
+.tasks-page .toolbar { margin-bottom: 26px; }
+.tasks-page .toolbar .dd-btn, .tasks-page .toolbar .filter-btn { border-color: #B9BDC7; font-size: 13.5px; }
+.task-top { font-size: 14px; }
+.task-top .chip { font-size: 11px; padding: 2px 8px; }
+.task-desc { font-size: 12px; line-height: 1.45; }
+.task-reviewer { width: 100%; }
+.task-reviewer-meta { flex: 1; flex-direction: row; align-items: baseline; justify-content: space-between; font-size: 12.5px; font-weight: 400; }
+.task-reviewer-meta span { font-size: 11.5px; color: var(--muted); }
+
+.tasks-page .kanban-body .btn-dashed { margin-bottom: 33px; }
+.task-reviewer-meta { color: var(--ink); }
+.task-desc { font-size: 11.5px; }
+.tasks-page .kanban-body .btn-dashed { margin-bottom: 13px; }
+.task-desc { font-size: 11px; }
+.tasks-page .kanban-body .btn-dashed { margin-bottom: 25px; }
+/* source-uniform 166px cards, meta pinned to card bottom */
+.tasks-page .task-card { min-height: 166px; box-sizing: border-box; }
+.tasks-page .task-card .task-meta { margin-top: auto; }
+.tasks-page .kanban-body { gap: 19px; padding-top: 8px; }
+.tasks-page .kanban-body .btn-dashed { height: 52px; margin-bottom: 12px; box-sizing: border-box; }
+.tasks-page .kanban-head { padding: 11px 18px; }
+.tasks-page .kanban-body { padding-top: 15px; }
+.tasks-page .toolbar { margin-bottom: 28px; }
+.tasks-page .kanban-body .btn-dashed { border-color: #005AFB; color: #005AFB; border-radius: 12px; margin-bottom: 9px; }
+
+/* parent review 3:12:05 - taller tinted header band, capsule
+   Add Task, dark-outlined pill dropdowns, larger card radius. */
+.tasks-page .kanban-head { padding: 20px 18px; }
+.tasks-page .kanban-body .btn-dashed { border-radius: 999px; }
+.tasks-page .toolbar .dd-btn, .tasks-page .toolbar .filter-btn { border-radius: 999px; border-color: #5A5F68; }
+.tasks-page .task-card { border-radius: 16px; }
+
+/* source gap Add Task capsule -> first card is ~17px, not 46. */
+.tasks-page .kanban-body .btn-dashed { margin-bottom: -20px; }
+
+/* the Add Task button no longer relies on a negative margin that made
+   it touch the first card. Source frame (1440 wide): box ~40px high, ~18px
+   above and ~18px below it. */
+.tasks-page .kanban-body { padding: 18px 16px 16px; gap: 18px; }
+.tasks-page .kanban-body .btn-dashed { height: 40px; margin: 0; flex-shrink: 0; }
+
+.kanban-menu-btn { background: none; border: 0; padding: 2px; display: inline-flex; color: var(--ink-strong); cursor: pointer; }
+
+.task-move { display: none; font-size: 12px; color: var(--muted); align-items: center; gap: 8px; margin: 6px 0 2px; }
+.task-move select { border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; background: #fff; font-size: 12px; }
+@media (pointer: coarse), (max-width: 640px) { .task-move { display: flex; } }
+
+/* Figma column headers use small type (about 12px) inside the same-height band. */
+.tasks-page .kanban-head { font-size: 12px; min-height: 62px; box-sizing: border-box; }
+.tasks-page .kanban-dot { width: 6px; height: 6px; }
+.tasks-page .task-top { font-size: 13px; }
+
+/* Tasks board, 1440 Figma crop: same header/dot/Add Task sizes as the project Tasks tab */
+.tasks-page .kanban-head { font-size: 10.5px; font-weight: 700; gap: 5px; }
+.tasks-page .kanban-dot { width: 6px; height: 6px; background: #6837A4 !important; }
+.tasks-page .kanban-body .btn-dashed { font-size: 14px; width: calc(100% - 6px); margin: 0 3px; border: 1.5px dashed var(--blue); }
+.tasks-page .task-top { font-size: 12px; }
+.tasks-page .task-desc { font-size: 11px; color: #374151; }
+.tasks-page .toolbar .dd-btn, .tasks-page .toolbar .filter-btn { border-radius: 16px; border-color: #1F2937; font-size: 14.5px; }
+.tasks-page .toolbar-search { background: #EBEBEB; width: 325px; }
+.tasks-page .toolbar-search input { font-size: 15.5px; font-weight: 500; color: var(--ink-strong); }
+.tasks-page .toolbar-search input::placeholder { color: var(--ink-strong); opacity: 1; }
+.tasks-page .toolbar-search svg { color: var(--ink-strong); }
+.tasks-page .toolbar .dd-btn, .tasks-page .toolbar .filter-btn { height: 42px; font-size: 14px; padding: 0 14px; }

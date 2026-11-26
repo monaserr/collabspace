@@ -1,0 +1,4 @@
+.dd { display: inline-block; }
+.dd-panel { min-width: 180px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 7, 18, 0.12); padding: 6px; z-index: 100; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; box-sizing: border-box; max-width: calc(100vw - 16px); }
+.dd-item { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 9px 12px; border-radius: 8px; font-size: 13px; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.dd-item:hover { background: var(--bg); }

@@ -1,0 +1,182 @@
+/* Ask AI page - matches the "Ask Ai" and "Ask Ai / chat" source frames.
+   Empty state: title at top, hero block mid-page, input right below the hero.
+   Chat state: no title, thread from the top, input pinned to the bottom. */
+/* 71px = TopNav height, same as .page; anything less pushes the composer past the viewport. */
+.ai { display: flex; flex-direction: column; height: calc(100vh - 71px); padding: 40px 60px 0; overflow: hidden; box-sizing: border-box; }
+.ai-chatting { padding-top: 60px; }
+.ai-title-row { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px; }
+
+/* Empty state: scroll area is natural height so the input follows the hero. */
+.ai-scroll { display: flex; flex-direction: column; }
+.ai-chatting .ai-scroll { flex: 1; min-height: 0; overflow-y: auto; }
+
+.ai-empty { text-align: center; padding-top: 289px; }
+.ai-spark { display: inline-flex; width: 64px; height: 64px; border-radius: 16px; border: 1.5px solid var(--blue); color: var(--blue); align-items: center; justify-content: center; }
+.ai-empty h2 { margin: 16px 0 6px; font-size: 22px; font-weight: 700; color: var(--ink-strong); }
+.ai-empty p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+.ai-thread { display: flex; flex-direction: column; gap: 20px; padding: 10px 40px; }
+.ai-msg { display: flex; gap: 10px; align-items: flex-start; }
+.ai-msg.user { justify-content: flex-end; }
+.ai-col { display: flex; flex-direction: column; gap: 8px; }
+/* Source chat frame: user bubbles are white like the assistant's; only the
+   link card is blue. CB badge is a light-blue circle with blue letters. */
+.ai-msg.user .ai-bubble { background: #fff; color: var(--ink); max-width: 340px; }
+.ai-badge { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 4px; }
+.ai-user-ava { width: 30px; height: 30px; margin-top: 4px; }
+.ai-linkcard { background: linear-gradient(135deg, #2E6BFF, #005AFB); color: #fff; border-radius: 14px; padding: 14px 16px; max-width: 420px; min-width: 320px; }
+.ai-linkcard-top { display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; }
+.ai-linkcard p { margin: 2px 0 10px; font-size: 11.5px; opacity: .8; }
+.ai-linkcard-url { border-top: 1px solid rgba(255,255,255,.35); padding-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; }
+.ai-linkcard .ai-time { margin: 0; color: rgba(255,255,255,.8); }
+.ai-typing { display: inline-flex; gap: 5px; background: var(--blue); border-radius: 999px; padding: 10px 14px; }
+.ai-typing i { width: 7px; height: 7px; border-radius: 50%; background: #fff; opacity: .9; }
+.ai-bubble { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; max-width: 560px; }
+.ai-bubble p { margin: 0; font-size: 13px; line-height: 1.6; color: inherit; }
+.ai-time { display: block; margin-top: 6px; font-size: 10.5px; color: var(--muted); text-align: right; }
+/* Source frame: the assistant timestamp rides on the bubble's last line. */
+.ai-msg.asst .ai-bubble p { display: inline; }
+.ai-msg.asst .ai-bubble .ai-time { display: inline-block; float: right; margin: 4px 0 0 12px; }
+.ai-actions { display: flex; gap: 12px; color: var(--muted); }
+.ai-actions svg { cursor: pointer; }
+
+/* Input bar: chat frame has the + beside the input; the landing frame has it
+   on the lower row. Both states preserved from the source frames. */
+.ai-inputbar { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 20px 16px; margin: 112px 0 0; }
+.ai-chatting .ai-inputbar { margin: 12px 0 48px; }
+.ai-bar-top { display: flex; align-items: center; gap: 10px; }
+.ai-bar-top input { flex: 1; border: 0; outline: none; font-size: 13.5px; color: var(--ink); background: transparent; padding: 2px 4px 10px; min-height: 44px; }
+.ai-bar-row { display: flex; align-items: center; gap: 12px; }
+.ai-bar-row .ai-mic { margin-left: auto; }
+.ai-plus { color: var(--muted); }
+.ai-mic { color: var(--muted); }
+.ai-send { display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--blue); color: #fff; border-radius: 9px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.ai-wave { width: 22px; height: 22px; vertical-align: -3px; }
+
+/* source-measured landing geometry */
+.ai { height: calc(100vh - 71px); }
+.ai-spark { width: 78px; height: 78px; border-radius: 18px; }
+.ai-spark svg { width: 34px; height: 34px; }
+.ai-empty h2 { font-size: 30px; margin: 18px 0 8px; }
+.ai-empty p { font-size: 15px; }
+.ai-inputbar { margin-top: 131px; padding: 22px 20px; }
+.ai-bar-top input { min-height: 60px; font-size: 14px; }
+.ai-send { padding: 13px 22px; font-size: 15px; border-radius: 11px; }
+.ai-mic svg { width: 22px; height: 22px; }
+.ai-plus svg { width: 22px; height: 22px; }
+
+/* align hero icon top 430, composer top 706/height 150 */
+.ai-empty { padding-top: 274px; }
+.ai-inputbar { margin-top: 115px; padding: 20px; }
+.ai-bar-top input { min-height: 56px; }
+
+/* chat frame source measurements */
+.ai-msg.asst .ai-bubble { max-width: 400px; }
+.ai-msg.user .ai-bubble { max-width: 300px; }
+.ai-linkcard { background: #005AFB; padding: 8px; }
+.ai-linkcard-inset { background: #4338CA; border-radius: 10px; padding: 12px 14px 14px; }
+.ai-linkcard-url { border-top: 0; padding: 10px 8px 4px; }
+.ai-chatting .ai-inputbar { padding: 20px; }
+
+/* bubble typography to source (5-6 line wraps at these widths) */
+.ai-msg.asst .ai-bubble { max-width: 420px; }
+.ai-bubble p { font-size: 12px; }
+
+/* parent-measured AI residuals */
+.ai-empty p { font-size: 17px; color: #4A5568; }
+.ai-send { border-radius: 999px; }
+.ai-mic { border: 1px solid var(--line); border-radius: 50%; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+.ai-linkcard { width: 411px; max-width: 411px; min-width: 0; }
+.ai-bubble p { font-size: 15px; line-height: 1.65; }
+.ai-badge { width: 42px; height: 42px; font-size: 14px; }
+.ai-chatting { padding-left: 32px; padding-right: 32px; }
+.ai-chatting .ai-inputbar { box-shadow: 0 8px 24px rgba(0,7,18,.08); }
+.ai-chatting .ai-bar-top { align-items: flex-start; }
+.ai-chatting .ai-bar-top input { padding-top: 0; min-height: 48px; }
+
+/* source bubble type is 14px/1.5; hello line stays single like source */
+.ai-bubble p { font-size: 14px; line-height: 1.5; }
+.ai-msg.asst .ai-bubble { max-width: 400px; }
+.ai-msg.asst.ai-first .ai-bubble { max-width: max-content; }
+.ai-msg.asst.ai-first .ai-bubble p { font-size: 13px; }
+
+/* source thread has ~56px side insets; mic glyph smaller inside its
+   circle; landing subtitle larger/darker; soft blue glow behind the hero. */
+.ai-thread { padding: 10px 56px; }
+.ai-mic svg { width: 16px; height: 16px; }
+.ai-empty p { font-size: 18px; color: #374151; }
+.ai-empty { position: relative; }
+.ai-empty::before { content: ""; position: absolute; left: 50%; top: 40%; width: 1000px; height: 560px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(0,90,251,.045), transparent); pointer-events: none; }
+
+/* chat-frame resweep against source pixels.
+   Source chat page bg is #F8FAFC (not white, not the global #F6F8FA);
+   bubbles are near-white #FBFCFD with a 1px slate-200 (#E2E8F0) border.
+   Source message rhythm is ~12px (greeting 144-188, user box 200-345,
+   link card 356-469, assistant box 482-600, typing 652-693). */
+.ai-chatting { background: #F8FAFC; }
+.ai-thread { gap: 12px; }
+.ai-bubble { background: #FBFCFD; border-color: #E2E8F0; }
+/* Source user lorem box is 320 wide (x1024-1344): 5 text lines, not 7. */
+.ai-msg.user .ai-bubble { max-width: 320px; }
+/* Source typing pill is 41px tall. */
+.ai-typing { padding: 15px 20px; }
+.ai-typing i { width: 8px; height: 8px; }
+/* Source composer: box 838-988 (h150), Submit 47px tall. */
+.ai-chatting .ai-inputbar { padding: 18px 20px 14px; gap: 10px; margin: 12px 0 36px; }
+.ai-chatting .ai-bar-top input { min-height: 56px; }
+.ai-send { padding: 14px 24px; }
+
+/* source user-box text pitch is 20px (13px/1.5); at 14px the same
+   lorem wraps to 6 lines and the box grows ~25px taller than source. */
+.ai-msg.user .ai-bubble p { font-size: 13px; }
+
+/* source assistant lorem box keeps its timestamp on its own line
+   (box 482-600 = 4 text lines + timestamp row), unlike the one-line greeting. */
+.ai-msg.asst:not(.ai-first) .ai-bubble p { display: block; font-size: 13px; }
+.ai-msg.asst:not(.ai-first) .ai-bubble .ai-time { display: block; float: none; margin: 6px 0 0; }
+
+/* source composer placeholder sits 13px from the box top. */
+.ai-chatting .ai-inputbar { padding: 12px 20px 20px; }
+
+/* source composer text is top-aligned (16px, slate-600 placeholder),
+   mic/Submit row pinned to the box bottom, box height 150. */
+.ai-chatting .ai-inputbar { min-height: 150px; box-sizing: border-box; justify-content: space-between; padding: 22px 20px 16px; }
+.ai-chatting .ai-bar-top input { min-height: 0; font-size: 16px; }
+.ai-chatting .ai-bar-top input::placeholder { color: #475569; }
+
+/* (successor): measured typing-pill fix from prior worker - verified 652-691 vs source 652-693 (exact). */
+.ai-msg:has(.ai-typing) { margin-top: 15px; }
+.ai-typing { padding: 16px 22px; }
+.ai-mic.on { color: var(--red); }
+
+.ai-bar-top { display: flex; align-items: center; gap: 8px; }
+.ai-bar-top > input { flex: 1; min-width: 0; }
+.ai-plus-wrap { position: relative; display: inline-flex; }
+.ai-plus { color: var(--ink); display: inline-flex; padding: 4px; }
+.ai-plus-menu { position: absolute; left: 0; bottom: 36px; z-index: 5; width: 260px; max-height: 260px; overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,7,18,.12); padding: 8px; display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.ai-plus-menu p { margin: 4px 8px; font-size: 12px; }
+.ai-plus-menu button { text-align: left; background: none; border: 0; padding: 8px 10px; border-radius: 8px; font-size: 13.5px; cursor: pointer; color: var(--ink-strong); }
+.ai-plus-menu button:hover { background: var(--bg); }
+.ai-scope { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); padding: 0 4px 6px; }
+@media (min-width: 641px) {
+  .ai-chatting .ai-bubble p { font-size: 15px; line-height: 1.6; }
+  .ai-chatting .ai-msg.asst .ai-bubble { max-width: 520px; }
+  .ai-chatting .ai-msg.user .ai-bubble { max-width: 560px; }
+}
+
+.ai-mic, .ai-mic:disabled { opacity: 1; color: #1b1f27; border: 1px solid #D8DAE0; background: #fff; width: 42px; height: 42px; border-radius: 50%; }
+.ai-mic:disabled { cursor: not-allowed; }
+.ai-mic svg { width: 18px; height: 18px; }
+
+button.ai-spark { background: transparent; padding: 0; cursor: pointer; }
+button.ai-spark:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+/* 1440 Figma frame: tile 74px, 2px border; h2 31px; subtitle 20px; input text 16px */
+.ai-spark { width: 74px; height: 74px; border-width: 2px; }
+.ai-empty h2 { font-size: 31px; font-weight: 500; }
+.ai-empty p { font-size: 20px; color: var(--ink-strong); }
+.ai-inputbar textarea, .ai-inputbar input { font-size: 16px; }
+.ai-inputbar textarea::placeholder, .ai-inputbar input::placeholder { color: var(--ink-strong); opacity: 1; font-size: 16px; }
+.ai-empty h2 { margin-bottom: 18px; }
+.ai-wave { width: 30px; height: 30px; vertical-align: -6px; }
+.ai-empty::before { top: 14%; width: 760px; height: 420px; }
+.ai-empty::before { top: calc(14% + 94px); width: 520px; height: 300px; }

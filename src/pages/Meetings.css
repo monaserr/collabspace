@@ -1,0 +1,100 @@
+.month-nav { display: flex; align-items: center; gap: 10px; color: var(--ink-strong); }
+.cal-card { padding: 12px; overflow-x: auto; }
+.cal-grid { display: grid; min-width: 900px; }
+.cal-time-head, .cal-time { padding: 12px 8px; font-size: 12px; }
+.cal-day { padding: 12px 8px; text-align: center; font-weight: 500; color: var(--ink); white-space: pre-line; font-size: 13px; }
+.cal-day.today { background: var(--blue-soft); border-radius: 10px 10px 0 0; }
+.cal-cell { min-height: 92px; padding: 4px; }
+.meeting-card { display: flex; flex-direction: column; gap: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 12px; color: var(--ink); box-shadow: var(--shadow-card); }
+.meeting-card strong { color: var(--ink-strong); }
+.meeting-card-foot { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.join { margin-left: auto; color: var(--ink); display: inline-flex; align-items: center; gap: 2px; }
+
+/* Month grid layout (source frame: day cells with weekday+date labels) */
+.cal-month { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cal-daycell { min-height: 132px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 8px; }
+.cal-daycell:nth-child(7n) { border-right: 0; }
+.cal-daycell.other { background: #FBFBFC; }
+.cal-daycell.today { background: var(--blue-soft); }
+.cal-daylabel { font-size: 12px; font-weight: 600; color: var(--ink); text-align: center; display: block; }
+.cal-daycell.other .cal-daylabel { color: var(--muted); font-weight: 400; }
+.cal-daycell .meeting-card { margin-top: 8px; }
+
+/* PDF "Meetings": week time-grid with hour gutter and highlighted Today column */
+.cal-timegrid { display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.cal-time-head { padding: 14px 10px; font-size: 13px; font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--line); }
+.cal-day { padding: 10px; text-align: center; font-size: 13px; font-weight: 500; color: var(--ink); white-space: pre-line; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); }
+.cal-day.today { background: var(--blue-soft); }
+.cal-time { padding: 12px 10px; font-size: 12.5px; color: var(--ink); border-bottom: 1px solid var(--line); }
+.cal-slot { min-height: 160px; padding: 6px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cal-slot.today-col { background: var(--blue-soft); }
+.cal-slot .meeting-card { height: 100%; }
+
+/* PDF week grid: no vertical lines, faint hour separators only */
+.cal-timegrid .cal-day { border-left: 0; }
+.cal-timegrid .cal-slot { border-left: 0; }
+
+/* Source frame crops the week grid at the frame bottom - no page scrollbar */
+.meetings-page { height: calc(100vh - 72px); overflow-y: auto; box-sizing: border-box; }
+
+/* design week-grid geometry */
+.cal-timegrid .cal-slot { border-bottom: 0; min-height: 128px; }
+.cal-timegrid .cal-time { border-bottom: 0; text-align: center; }
+.cal-timegrid .cal-slot .meeting-card { height: auto; }
+.cal-timegrid .cal-day { border-bottom: 0; }
+.cal-time-head { border-bottom: 0 !important; }
+/* vertical rhythm to design frame */
+.page:has(.cal-timegrid) { padding-top: 50px; }
+.page:has(.cal-timegrid) .page-title { font-size: 30px; }
+.page:has(.cal-timegrid) .pj-head { margin-bottom: 49px; }
+.page:has(.cal-timegrid) .cal-card { margin-top: 25px; }
+.cal-timegrid .cal-time-head, .cal-timegrid .cal-day { padding-top: 29px; padding-bottom: 23px; }
+.cal-timegrid .cal-slot { min-height: 134px; }
+.meetings-page > .row-between:first-of-type { margin-bottom: 29px; }
+.page:has(.cal-timegrid) .cal-card { margin-top: 35px; }
+.cal-timegrid .cal-time-head, .cal-timegrid .cal-day { padding-bottom: 22px; }
+
+/* empty time-slot cells stay empty; day labels live in the column
+   header only, one per actual date. */
+.meetings-page .cal-slot { position: relative; }
+.meetings-page .dd-btn { border: 1px solid #D8DAE0; border-radius: 12px; height: 44px; padding: 0 16px; background: #fff; font-size: 14.5px; color: var(--ink-strong); display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; }
+
+/* source grid sits ~14px lower under the month row. */
+.meetings-page .cal-timegrid { margin-top: 14px; }
+
+/* source week grid sits on the page's gray background with subtle
+   cell lines - no enclosing white panel; selector is an outlined pill;
+   meeting cards slightly larger. */
+.meetings-page .cal-timegrid { background: transparent; border: 0; border-radius: 0; }
+.meetings-page .filter-btn { border: 1px solid #D8DAE0; border-radius: 12px; height: 44px; padding: 0 16px; background: #fff; font-size: 14.5px; color: var(--ink-strong); box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; }
+.cal-slot .meeting-card { padding: 12px; }
+.cal-slot .meeting-card strong { font-size: 15px; }
+.cal-slot .meeting-card .muted { font-size: 12.5px; }
+
+/* measured against source frame (native 1440x1024):
+   - "Time" gutter header centered like the source.
+   - Header band 16px shorter so the grid body starts at source y336.
+   - Hour labels sit ~47px inside their slot (source label center = band+51);
+     slot pitch 137px matches the source's 137px hour pitch.
+   - Cards inset 16px horizontally (source card x298/w~186 in 220px columns).
+   - Source cards show 2 avatars + an avatar-sized light "+N" counter badge;
+     title weight is medium (600), not bold. */
+.cal-timegrid .cal-time-head { text-align: center; }
+.cal-timegrid .cal-time-head, .cal-timegrid .cal-day { padding-bottom: 6px; }
+.cal-timegrid .cal-time { padding-top: 47px; box-sizing: border-box; }
+.cal-timegrid .cal-slot { min-height: 137px; padding: 6px 16px; }
+.cal-slot .meeting-card strong { font-weight: 600; }
+.avatar-more { width: 29px; height: 29px; border-radius: 50%; background: #F2F4F7; border: 2px solid #fff; color: var(--ink); font-size: 11.5px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; margin-left: -8px; box-sizing: content-box; }
+
+/* source card titles fit one line ("Frontend Retrospective");
+   14px matches the source title measure in the 186px cards. */
+.cal-slot .meeting-card strong { font-size: 14px; }
+.month-nav { gap: 16px; font-size: 20px; font-weight: 600; }
+.month-nav svg { width: 22px; height: 22px; }
+/* empty cells repeat their real column date like the reference frame (real dates, not placeholder text) */
+.cal-slot-label { display: block; text-align: center; font-size: 14px; font-weight: 500; line-height: 1.2; color: var(--ink-strong); margin: auto; }
+.cal-timegrid .cal-slot { display: flex; flex-direction: column; justify-content: center; }
+.meetings-page .cal-timegrid .cal-time { display: flex; align-items: center; justify-content: center; padding: 0; font-size: 15px; font-weight: 600; color: #000; }
+.meetings-page .cal-timegrid .cal-time-head, .meetings-page .cal-timegrid .cal-day { font-size: 15px; font-weight: 600; color: #000; }
+.meetings-page .cal-slot-label { font-size: 15px; font-weight: 600; color: #000; }
+.month-nav { font-size: 18px; } .month-nav strong { font-weight: 500; }

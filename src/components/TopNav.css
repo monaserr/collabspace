@@ -1,0 +1,48 @@
+.topnav { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+.topnav-inner { max-width: 1440px; margin: 0 auto; padding: 16px 64px; display: flex; align-items: center; gap: 24px; }
+.logo { font-size: 20px; font-weight: 600; color: var(--ink-strong); }
+.nav-pills { display: flex; gap: 4px; background: var(--bg); border-radius: 999px; padding: 4px; }
+.pill { padding: 7px 16px; border-radius: 999px; color: var(--ink); font-weight: 500; font-size: 13px; }
+.pill.active { background: var(--blue); color: #fff; }
+.topnav-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.nav-search { display: flex; align-items: center; gap: 8px; background: var(--bg); border-radius: 10px; padding: 8px 12px; color: var(--muted); width: 205px; flex: none; margin-left: auto; margin-right: 0; }
+.nav-search input { border: none; background: transparent; outline: none; width: 100%; }
+.icon-btn { background: none; border: none; color: var(--ink); padding: 4px; }
+.nav-user { display: flex; align-items: center; gap: 10px; }
+.nav-user-text { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; font-size: 13px; }
+.nav-user-text strong { color: var(--ink-strong); }
+
+/* Overlay panels - from the notifications / recent-searches overlay frames */
+.nav-anchor { position: relative; }
+.nav-panel { position: absolute; top: calc(100% + 10px); right: 0; width: 280px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 28px rgba(0, 7, 18, 0.12); padding: 14px; z-index: 40; }
+.nav-panel-sub { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+.nav-panel-title { margin: 0 0 8px; font-size: 14.5px; font-weight: 600; color: var(--ink-strong); }
+.nav-recent { display: flex; align-items: center; justify-content: space-between; padding: 9px 2px; font-size: 13px; color: var(--ink); }
+.nav-recent button { background: none; border: 0; color: var(--ink); cursor: pointer; padding: 2px; }
+.nav-notif { width: 300px; padding: 10px; }
+.nav-panel-title { padding: 4px 6px; }
+.nav-notif-row { padding: 10px 8px; border-radius: 10px; }
+.nav-notif-row.fresh { background: var(--blue-soft); }
+.nav-notif-row + .nav-notif-row { border-top: 1px solid var(--line); }
+.nav-notif-head { display: flex; justify-content: space-between; font-size: 13px; }
+.nav-notif-head span { color: var(--muted); font-size: 11.5px; }
+.nav-notif-row p { margin: 4px 0 0; font-size: 12.5px; color: var(--ink); }
+
+/* Small laptops: compress to one row (wrapping to two rows would break the
+   calc(100vh - 71px) page-height math). Name text drops, avatar stays. */
+@media (max-width: 1100px) {
+  .topnav-inner { padding: 12px 24px; gap: 14px; }
+  .nav-search { width: 150px; }
+  .nav-user-text { display: none; }
+  .pill { padding: 7px 12px; }
+}
+@media (max-width: 900px) {
+  .topnav-inner { padding: 10px 16px; gap: 12px; }
+  .nav-pills { overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .nav-search { min-width: 0; }
+}
+
+
+.nav-user { cursor: pointer; }
+.nav-user-menuitem { display: block; width: 100%; background: none; border: 0; text-align: left; padding: 9px 6px; font-size: 13px; color: var(--ink); cursor: pointer; border-radius: 8px; }
+.nav-user-menuitem:hover { background: var(--bg); }

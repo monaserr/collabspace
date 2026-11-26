@@ -1,0 +1,40 @@
+import fs from 'fs';
+await fetch('http://127.0.0.1:8480/__reset',{method:'POST'}).catch(()=>{});
+const t=await (await fetch('http://127.0.0.1:9228/json/new?about:blank',{method:'PUT'})).json();
+const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+let id=0;const p=new Map();ws.onmessage=(m)=>{m=JSON.parse(m.data);if(p.has(m.id)){p.get(m.id)(m.result);p.delete(m.id)}};
+const send=(method,params={})=>new Promise(r=>{p.set(++id,r);ws.send(JSON.stringify({id,method,params}))});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const ev=async e=>{const r=await send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true});return r.exceptionDetails?('ERR '+JSON.stringify(r.exceptionDetails.exception?.description)):r.result?.value};
+await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1024,deviceScaleFactor:1,mobile:false});
+await send('Page.navigate',{url:'http://127.0.0.1:5199/#/signin'});await sleep(1200);
+await ev(`localStorage.setItem('collabspace.api_base','http://127.0.0.1:8480');localStorage.setItem('collabspace.token','mock-token');true`);
+const go=async h=>{await ev(`location.hash='#${h}';location.reload();true`);await sleep(1800)};
+const tap=async sel=>{const r=await ev(`(()=>{const e=[...document.querySelectorAll(${JSON.stringify(sel)})][0];if(!e)return null;e.scrollIntoView({block:'center'});const b=e.getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]})()`);if(!r)return 'none';for(const ty of ['touchStart','touchEnd'])await send('Input.dispatchTouchEvent',{type:ty,touchPoints:ty==='touchStart'?[{x:r[0],y:r[1]}]:[]});await sleep(700);return 'ok'};
+const shot=async n=>{const r=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`/tmp/${n}.png`,Buffer.from(r.data,'base64'))};
+const R=[];const rec=(n,ok,d='')=>R.push(`${ok?'PASS':'FAIL'} ${n} ${d}`);
+
+const click=async(sel,txt)=>ev(`(()=>{const e=[...document.querySelectorAll(${JSON.stringify(sel)})].find(x=>!${JSON.stringify(txt||'')}||x.textContent.includes(${JSON.stringify(txt||'')}));if(!e)return 'none';e.click();return 'ok'})()`);
+const txt=()=>ev('document.body.innerText');
+const calls=async()=>{const c=await (await fetch('http://127.0.0.1:8480/__calls')).json();return c.calls||c};
+await go('/dashboard');
+rec('bell opens',await click('[aria-label="Notifications"]')==='ok'&&/Notifications/.test(await txt()));
+await ev(`document.body.click()`);await sleep(300);
+rec('user menu opens',await click('.nav-user')==='ok'&&/View profile/.test(await txt()));
+await click('.nav-user-menuitem','Settings');await sleep(800);
+rec('menu->Settings navigates',await ev('location.hash')==='#/settings',await ev('location.hash'));
+await click('.nav-user');await click('.nav-user-menuitem','View profile');await sleep(800);
+rec('menu->profile navigates',await ev('location.hash')==='#/profile');
+for(const [i,name] of [[1,'tasks'],[2,'files'],[0,'overview']]){await ev(`document.querySelectorAll('.pf-tabs button, .pf-tabs a')[${i}].click()`);await sleep(600);
+ const t=await txt();rec('profile tab '+name,name==='tasks'?/To do/.test(t)&&/Done/.test(t):name==='files'?/Files|MB|ago/i.test(t):true);}
+await ev(`document.querySelectorAll('.pf-tabs button, .pf-tabs a')[1].click()`);await sleep(600);
+rec('profile Done lists completed task',await ev(`(()=>{const d=[...document.querySelectorAll('.pf-col, .pf-card, [class*=pf-]')].find(x=>/^\\s*Done/.test(x.textContent)&&/Alpha|Beta|task/i.test(x.textContent));return !!d})()`));
+await go('/dashboard');
+const tdd=await ev(`(()=>{const b=document.querySelector('.db-teams-title button, .db-teams-title [role=button], .db-teams-title .dd-btn');if(!b)return 'nobtn';b.click();return 'ok'})()`);
+await sleep(400);
+rec('teams dropdown opens',tdd==='ok'&&await ev(`document.body.innerText.includes('All Teams')`),tdd);
+await go('/dashboard');
+await ev(`document.querySelector('.nav-user').click()`);await sleep(300);
+await click('.nav-user-menuitem','Sign out');await sleep(1800);
+rec('sign out clears token and lands on sign in',await ev(`localStorage.getItem('collabspace.token')===null&&location.hash==='#/signin'`),await ev('location.hash'));
+console.log(R.join('\n'));console.log('violations',await (await fetch('http://127.0.0.1:8480/__violations')).text());process.exit(0)

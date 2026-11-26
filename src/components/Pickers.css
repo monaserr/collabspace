@@ -1,0 +1,24 @@
+.pk-wrap { position: relative; display: flex; flex: 1; min-width: 0; }
+.pk-trigger { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; background: transparent; border: 0; outline: none; padding: 15px 0 13px; font: inherit; font-size: 13.5px; color: var(--ink); cursor: pointer; text-align: left; }
+.pk-trigger:disabled { cursor: default; opacity: .8; }
+.pk-trigger:focus-visible { outline: 2px solid #0057ff55; outline-offset: 2px; border-radius: 6px; }
+.pk-val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-val.ph { color: var(--muted); }
+.pk-chev { color: var(--muted); flex: none; }
+.md-field .pk-req, .pk-req { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+.pk-panel .dd-item { white-space: normal; }
+.pk-panel .dd-item.on { background: #eef3ff; color: #0057ff; font-weight: 500; }
+.pk-empty { color: var(--muted); cursor: default; }
+.pk-cal { padding: 10px; }
+.pk-cal-head { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 500; margin-bottom: 6px; }
+.pk-nav { background: none; border: 0; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; cursor: pointer; color: var(--ink); }
+.pk-nav:hover { background: var(--bg); }
+.pk-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.pk-dow { text-align: center; font-size: 11px; color: var(--muted); padding: 4px 0; }
+.pk-day { aspect-ratio: 1; min-height: 32px; border: 0; background: none; border-radius: 8px; font-size: 13px; color: var(--ink); cursor: pointer; }
+.pk-day:hover { background: var(--bg); }
+.pk-day.today { box-shadow: inset 0 0 0 1px #0057ff66; }
+.pk-day.on { background: #0057ff; color: #fff; }
+.pk-today { display: block; width: 100%; margin-top: 6px; background: none; border: 0; padding: 8px; border-radius: 8px; color: #0057ff; font-size: 13px; cursor: pointer; }
+.pk-today:hover { background: var(--bg); }
+.pk-small { padding: 4px 8px; font-size: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
