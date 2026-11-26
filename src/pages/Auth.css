@@ -173,3 +173,18 @@
   .auth-main-up .auth-card { padding-top: 69px; padding-bottom: 73px; }
   .auth-main-up .auth-field svg { width: 19px; height: 19px; flex: none; }
 }
+
+/* Reset/forgot screens: the button sat directly under the last field, and the error line under it. */
+.auth-form .auth-field + .auth-submit { margin-top: 26px; }
+.auth-form .auth-field + .auth-error { margin-top: 14px; }
+.auth-form .auth-error + .auth-submit { margin-top: 4px; }
+.auth-card > .auth-submit { margin-top: 8px; }
+.auth-foot { margin-top: 22px; }
+
+/* Phones: the card was edge to edge and touched the header; give it side margins and room. */
+@media (max-width: 600px) {
+  .auth-top { padding: 20px 20px 0; }
+  .auth-main, .auth-main-up { min-height: 0; padding: 20px 16px 32px; align-items: flex-start; }
+  .auth-card, .auth-main-up .auth-card { width: 100%; box-sizing: border-box; padding: 28px 20px 28px; border-radius: 20px; }
+  .auth-main-up .auth-sub, .auth-sub { margin-top: 8px; }
+}

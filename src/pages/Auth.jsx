@@ -109,7 +109,7 @@ export function SignIn() {
         <p className="auth-sub">Enter your account email and we will send you a one-time code.</p>
         <form onSubmit={sendCode} className="auth-form">
           <label>Email</label>
-          <div className="auth-field"><Mail size={15} /><input type="email" placeholder="Your Email" value={email} onChange={(e) => setEmail(e.target.value)} required /></div>
+          <div className="auth-field"><Mail size={15} /><input type="email" autoComplete="email" placeholder="Your Email" value={email} onChange={(e) => setEmail(e.target.value)} required /></div>
           {error && <p className="auth-error">{error}</p>}
           <button className="auth-submit" disabled={busy}>{busy ? 'Sending...' : 'Send code'}</button>
         </form>
@@ -128,11 +128,11 @@ export function SignIn() {
         <p className="auth-sub">Enter the code we sent to {email} and choose a new password.</p>
         <form onSubmit={applyReset} className="auth-form">
           <label>Code</label>
-          <div className="auth-field"><Lock size={15} /><input placeholder="One-time code" value={otp} onChange={(e) => setOtp(e.target.value)} required /></div>
+          <div className="auth-field"><Lock size={15} /><input autoComplete="one-time-code" placeholder="One-time code" value={otp} onChange={(e) => setOtp(e.target.value)} required /></div>
           <label>New Password</label>
-          <div className="auth-field"><Lock size={15} /><input type="password" placeholder="New password (min 8 characters)" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required /></div>
+          <div className="auth-field"><Lock size={15} /><input type="password" autoComplete="new-password" placeholder="New password (min 8 characters)" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required /></div>
           <label>Confirm Password</label>
-          <div className="auth-field"><Lock size={15} /><input type="password" placeholder="Repeat new password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required /></div>
+          <div className="auth-field"><Lock size={15} /><input type="password" autoComplete="new-password" placeholder="Repeat new password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required /></div>
           {error && <p className="auth-error">{error}</p>}
           <button className="auth-submit" disabled={busy}>{busy ? 'Updating...' : 'Update password'}</button>
         </form>
@@ -163,9 +163,9 @@ export function SignIn() {
       <div className="auth-or"><span>OR</span></div>
       <form onSubmit={submit} className="auth-form">
         <label>Email</label>
-        <div className="auth-field"><Mail size={15} /><input type="email" placeholder="Your Email" value={email} onChange={(e) => setEmail(e.target.value)} required /></div>
+        <div className="auth-field"><Mail size={15} /><input type="email" autoComplete="email" placeholder="Your Email" value={email} onChange={(e) => setEmail(e.target.value)} required /></div>
         <label>Password</label>
-        <div className="auth-field"><Lock size={15} /><input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required /></div>
+        <div className="auth-field"><Lock size={15} /><input type="password" autoComplete="current-password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required /></div>
         <div className="auth-row">
           <label className="auth-remember"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember Me</label>
           <a className="auth-link" role="button" tabIndex={0} onClick={() => { setMode('forgot-email'); setError(''); }}
@@ -215,11 +215,11 @@ export function SignUp() {
       <div className="auth-or"><span>OR</span></div>
       <form onSubmit={submit} className="auth-form">
         <label>Full Name</label>
-        <div className="auth-field"><User size={15} /><input placeholder="Full Name" value={name} onChange={(e) => setName(e.target.value)} required /></div>
+        <div className="auth-field"><User size={15} /><input autoComplete="name" placeholder="Full Name" value={name} onChange={(e) => setName(e.target.value)} required /></div>
         <label>Email</label>
-        <div className="auth-field"><Mail size={15} /><input type="email" placeholder="Your Email" value={email} onChange={(e) => setEmail(e.target.value)} required /></div>
+        <div className="auth-field"><Mail size={15} /><input type="email" autoComplete="email" placeholder="Your Email" value={email} onChange={(e) => setEmail(e.target.value)} required /></div>
         <label>Password</label>
-        <div className="auth-field"><Lock size={15} /><input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required /></div>
+        <div className="auth-field"><Lock size={15} /><input type="password" autoComplete="new-password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required /></div>
         <div className="auth-row">
           <label className="auth-remember"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember Me</label>
         </div>

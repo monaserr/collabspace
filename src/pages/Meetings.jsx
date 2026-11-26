@@ -145,7 +145,7 @@ export default function Meetings() {
             </div>
           </div>
         ) : (
-          <div className="cal-timegrid" style={{ gridTemplateColumns: `214px repeat(${view === 'Today' ? 1 : 5}, 1fr)` }}>
+          <div className="cal-timegrid" style={{ gridTemplateColumns: `var(--cal-time-col, 214px) repeat(${view === 'Today' ? 1 : 5}, minmax(var(--cal-day-min, 0px), 1fr))` }}>
             <span className="cal-time-head">Time</span>
             {(view === 'Today' ? showCols.slice(0, 1) : showCols).map((col) => (
               <span key={col.key} className={`cal-day${col.today ? ' today' : ''}`}>{col.label}{'\n'}{col.date}</span>

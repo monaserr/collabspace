@@ -98,3 +98,8 @@
 .meetings-page .cal-timegrid .cal-time-head, .meetings-page .cal-timegrid .cal-day { font-size: 15px; font-weight: 600; color: #000; }
 .meetings-page .cal-slot-label { font-size: 15px; font-weight: 600; color: #000; }
 .month-nav { font-size: 18px; } .month-nav strong { font-weight: 500; }
+
+/* Phones: a narrow time column and day columns that scroll sideways instead of being cut off. */
+@media (max-width: 700px) {
+  .meetings-page .cal-timegrid { --cal-time-col: 60px; --cal-day-min: 150px; overflow-x: auto; }
+}
