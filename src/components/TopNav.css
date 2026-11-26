@@ -46,3 +46,6 @@
 .nav-user { cursor: pointer; }
 .nav-user-menuitem { display: block; width: 100%; background: none; border: 0; text-align: left; padding: 9px 6px; font-size: 13px; color: var(--ink); cursor: pointer; border-radius: 8px; }
 .nav-user-menuitem:hover { background: var(--bg); }
+
+/* Panels never grow past the screen; long lists (notifications, search results) scroll inside. */
+.nav-panel { max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; box-sizing: border-box; max-width: calc(100vw - 16px); }
