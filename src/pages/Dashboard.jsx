@@ -7,9 +7,10 @@ import { ClipboardList, ClipboardCheck, Briefcase, FileText, FileCode2, Database
 import { Gauge, ColumnChart } from '../components/Charts';
 import aiRobot from '../assets/ai-robot.png';
 import Dropdown from '../components/Dropdown';
+import { useOverview } from '../components/OverviewChart';
 import { AvatarStack, PriorityChip, InitialsAvatar, DownloadButton, shortDate } from '../components/Bits';
 import { useApi, ApiGate } from '../api/useApi.jsx';
-import { getDashboard, listTeams, getTeam } from '../api/resources';
+import { getDashboard, listTeams, getTeam, listAllProjects } from '../api/resources';
 import { mapDashboard, arr } from '../api/map';
 
 import './Dashboard.css';
@@ -41,7 +42,8 @@ export default function DashboardPage() {
   const teams = teamList.data || [];
   const pickedTeam = teams.find((t) => t.id === teamId);
   const live = !state.loading && !state.error && state.data ? mapDashboard(state.data) : null;
-  const [ovProject, setOvProject] = useState(null);
+  const allProj = useApi(async () => (await listAllProjects()).map((p) => ({ id: p.id, name: p.name })), []);
+  const ovChart = useOverview(allProj.data || [], null);
   const rawKpis = live?.kpis ?? [];
   const totalTasks = rawKpis.reduce((a, k) => a + (Number(k.value) || 0), 0);
   const kpiStyle = { pending: [ClipboardList, '#FFF3E0', '#F59E0B'], progress: [ClipboardList, '#E8F0FF', '#005AFB'], done: [ClipboardCheck, '#E6F6EC', '#16A34A'] };
@@ -89,18 +91,8 @@ export default function DashboardPage() {
       </div>
 
       <div className="db-row2">
-        <Card title="Project overview" className="db-overview" action={actives.length > 0 && (
-          <Dropdown label={ovProject != null ? (actives.find((p) => p.id === ovProject)?.name ?? 'All Projects') : 'All Projects'}
-            items={['All Projects', ...actives.map((p) => p.name)]}
-            onPick={(n) => setOvProject(actives.find((p) => p.name === n)?.id ?? null)}
-            buttonClass="db-dropdown" icon={<ChevronDown size={14} />} />
-        )}>
-          {/* Real counts only (GET /dashboard sends no time series): task status for all projects, or done vs open for one project. */}
-          <ColumnChart colors={['#F59E0B', '#005AFB', '#16A34A']} label="Task counts"
-            points={ovProject != null
-              ? (() => { const p = actives.find((x) => x.id === ovProject); return p ? [{ label: 'Open', value: Math.max(0, p.total - p.done) }, { label: 'Done', value: p.done }, { label: 'Total', value: p.total }] : []; })()
-              : rawKpis.map((k) => ({ label: k.label.replace(" Tasks", ""), value: Number(k.value) || 0 }))}
-            empty="No tasks yet." />
+        <Card title="Project overview" className="db-overview" action={ovChart.controls}>
+          {ovChart.body}
         </Card>
         <Card title="Active Projects" action={<Link className="db-viewall" to="/projects">View All</Link>}>
           {actives.length === 0 && <p className="muted">No active projects yet.</p>}

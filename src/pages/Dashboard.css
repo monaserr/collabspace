@@ -233,3 +233,6 @@
 .db-active-icon { width: 30px; height: 30px; border-radius: 50%; }
 .db-ai-open { background: none; border: 0; padding: 0; cursor: pointer; border-radius: 12px; display: inline-flex; }
 .db-ai-open:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.ov-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.ov-note { margin: 4px 0 0; font-size: 11.5px; }
+.areachart.area-ts { height: auto; aspect-ratio: 600 / 220; max-height: 260px; }

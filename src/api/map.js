@@ -63,20 +63,46 @@ export function mapTask(t, i = 0) {
     comments: t.comments_count ?? 0,
     due: t.due_date ?? '',
     status: t.status ?? 'todo',
+    createdAt: t.created_at ?? null,
+    completedAt: t.completed_at ?? null,
     assigneeId: t.assigned_to ?? t.assignee?.id ?? null,
   };
 }
 
 // Kanban payload -> { key, title, tint, tasks[] } columns. Column tints match the board frame.
 const COL_TINTS = { todo: '#F9FAFB', in_progress: '#E6EEFC', in_review: '#F7EBF4', completed: '#E9F4EA', done: '#E9F4EA' };
+// Column or status names from the real API may be capitalised or spaced ("In Progress", "Pending", "To Do").
+const colKey = (k) => {
+  const x = String(k ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+  if (['todo', 'to_do', 'pending', 'backlog', 'open', 'new'].includes(x)) return 'todo';
+  if (['in_progress', 'inprogress', 'progress', 'doing', 'started'].includes(x)) return 'in_progress';
+  if (['in_review', 'inreview', 'review', 'under_review'].includes(x)) return 'in_review';
+  if (['completed', 'complete', 'done', 'finished', 'completed_tasks'].includes(x)) return 'completed';
+  return x;
+};
 export function mapKanban(payload) {
-  // Accepts the raw response envelope ({ success, data }) or the data object.
-  const cols = payload?.data ?? payload?.columns ?? payload;
-  return Object.entries(cols).map(([key, list]) => ({
+  // Accepts the raw response envelope ({ success, data }), the data object, or a flat task list.
+  let cols = payload?.data ?? payload?.columns ?? payload;
+  if (cols && !Array.isArray(cols) && Array.isArray(cols.data) && !cols.todo) cols = cols.data;
+  if (Array.isArray(cols)) {
+    const g = {};
+    cols.forEach((t) => { (g[colKey(t?.status)] ||= []).push(t); });
+    cols = g;
+  }
+  const merged = {};
+  Object.entries(cols || {}).forEach(([key, list]) => {
+    const k = colKey(key);
+    const items = Array.isArray(list) ? list : (Array.isArray(list?.tasks) ? list.tasks : arr(list?.data ?? list));
+    (merged[k] ||= []).push(...items);
+  });
+  // Always show the four standard columns so counts read 0 rather than disappearing.
+  ['todo', 'in_progress', 'in_review', 'completed'].forEach((k) => { merged[k] ||= []; });
+  const order = ['todo', 'in_progress', 'in_review', 'completed'];
+  return Object.entries(merged).sort((x, y) => (order.indexOf(x[0]) + 1 || 9) - (order.indexOf(y[0]) + 1 || 9)).map(([key, list]) => ({
     key,
     title: ({ todo: 'To-do', in_progress: 'In Progress', in_review: 'In Review', completed: 'Completed Tasks' })[key] ?? key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
     tint: COL_TINTS[key] ?? '#EAF1FF',
-    tasks: arr(list).map(mapTask),
+    tasks: list.map(mapTask),
   }));
 }
 

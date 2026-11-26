@@ -74,3 +74,40 @@ export function ColumnChart({ points = [], colors = [], empty = 'Nothing to char
     </svg>
   );
 }
+
+// Smooth area chart for a time series: points [{ label, value }]. Integer y ticks (four equal steps), light blue fill under a blue line.
+export function AreaChart({ points = [], empty = 'Nothing to chart yet.', label = 'Chart', unit = '' }) {
+  if (!points.length) return <p className="muted bar-empty">{empty}</p>;
+  const W = 600, H = 220, L = 38, B = 26, T = 14, R = 14;
+  const rawMax = Math.max(1, ...points.map((p) => p.value));
+  const rough = Math.max(1, Math.ceil(rawMax / 4));
+  const mag = Math.pow(10, Math.floor(Math.log10(rough)));
+  const tick = [1, 2, 5, 10].map((m) => m * mag).find((v) => v >= rough);
+  const top = tick * 4;
+  const n = points.length;
+  const x = (i) => L + (n === 1 ? (W - L - R) / 2 : ((W - L - R) * i) / (n - 1));
+  const y = (v) => T + (H - T - B) * (1 - v / top);
+  const pts = points.map((p, i) => [x(i), y(p.value)]);
+  // Catmull-Rom to cubic bezier, clamped so the curve never dips below the baseline.
+  const base = H - B;
+  let d = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1y = Math.min(base, p1[1] + (p2[1] - p0[1]) / 6), c2y = Math.min(base, p2[1] - (p3[1] - p1[1]) / 6);
+    d += ` C ${p1[0] + (p2[0] - p0[0]) / 6} ${c1y}, ${p2[0] - (p3[0] - p1[0]) / 6} ${c2y}, ${p2[0]} ${p2[1]}`;
+  }
+  const gid = `ag${label.replace(/\W/g, '')}`;
+  const step = n > 8 ? 2 : 1;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="areachart area-ts" role="img" aria-label={label}>
+      <defs><linearGradient id={gid} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#005AFB" stopOpacity="0.16" /><stop offset="1" stopColor="#005AFB" stopOpacity="0" /></linearGradient></defs>
+      {[0, 1, 2, 3, 4].map((k) => (
+        <g key={k}><line x1={L} x2={W - R} y1={y(k * tick)} y2={y(k * tick)} stroke="#F1F3F6" /><text x={L - 8} y={y(k * tick) + 3} textAnchor="end" fontSize="10" fill="#8A8F98">{k * tick}</text></g>
+      ))}
+      <path d={`${d} L ${pts[n - 1][0]} ${base} L ${pts[0][0]} ${base} Z`} fill={`url(#${gid})`} />
+      <path d={d} fill="none" stroke="#005AFB" strokeWidth="2" strokeLinecap="round" />
+      {n <= 12 && pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="2.5" fill="#fff" stroke="#005AFB" strokeWidth="1.5"><title>{`${points[i].label}: ${points[i].value}${unit}`}</title></circle>)}
+      {points.map((p, i) => (i % step === 0 ? <text key={p.label + i} x={x(i)} y={H - 8} textAnchor="middle" fontSize="10" fill="#8A8F98">{p.label}</text> : null))}
+    </svg>
+  );
+}

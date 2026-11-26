@@ -13,6 +13,7 @@ import { useApi, ApiGate } from '../api/useApi.jsx';
 import { getProjectTeams, listFiles, uploadFile, listAllProjects, getKanban } from '../api/resources';
 import { arr, mapTeam, mapFileItem, formatDateTime, mapProject, mapKanban } from '../api/map';
 import { Plus, MoreVertical } from 'lucide-react';
+import { useOverview } from '../components/OverviewChart';
 import './ProjectDetail.css';
 
 // Task counts for one project, from its kanban board.
@@ -34,6 +35,7 @@ function Overview() {
   const known = !board.loading && !board.error;
   const st = known ? countsOf(board.data) : null;
   const dash = '—';
+  const ovChart = useOverview(projList.data?.map((p) => ({ id: p.id, name: p.name })) ?? [], Number(id));
   const members = (proj?.members || []);
   /* Source frame (Alpha-Overview): two columns. Left = Description, Project
      overview chart, Product Details. Right = Project Progress, Team Members.
@@ -48,10 +50,9 @@ function Overview() {
         <div className="card alpha-chart-card">
           <div className="row-between">
             <h3 className="card-title">Project overview</h3>
+            {ovChart.controls}
           </div>
-          {st ? <ColumnChart colors={['#9CA3AF', '#005AFB', '#EC4899', '#16A34A']} label="Task counts by status"
-            points={[{ label: 'Pending', value: st.pending ?? 0 }, { label: 'In Progress', value: st.inProg ?? 0 }, { label: 'In Review', value: st.review ?? 0 }, { label: 'Completed', value: st.done ?? 0 }]} />
-            : <p className="muted" style={{ padding: '88px 16px', textAlign: 'center' }}>Task counts are not available yet.</p>}
+          {ovChart.body}
         </div>
         <div className="card product-details">
           <h3 className="card-title">Product Details</h3>
