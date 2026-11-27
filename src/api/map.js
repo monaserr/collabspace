@@ -111,18 +111,25 @@ export function mapKanban(payload) {
 // "2026-11-26 10:00:00" or "10:00:00" -> "10:00"; anything else is shown as it came.
 const hm = (v) => /(\d{1,2}):(\d{2})/.exec(String(v))?.slice(1, 3).join(':') ?? String(v);
 
+// Meeting day: the resource's own meeting_date / date ("2026-11-27", parsed as plain Y-M-D so no timezone shift),
+// else a full date-time in start_time. A bare time like "10:00:00" carries no day and is only used for the time label.
+const ymd = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v ?? '')); return m ? { year: +m[1], month: +m[2], day: +m[3] } : null; };
 export function mapMeeting(m, i = 0) {
-  const start = m.start_time ?? m.starts_at ?? m.date ?? '';
-  const d = new Date(start);
+  const start = m.start_time ?? m.starts_at ?? '';
+  let d = ymd(m.meeting_date) || ymd(m.date) || ymd(m.starts_at);
+  if (!d && /\d{4}-\d{2}-\d{2}[T ]/.test(String(start))) {
+    const dt = new Date(String(start));
+    d = Number.isNaN(dt.getTime()) ? ymd(start) : { year: dt.getFullYear(), month: dt.getMonth() + 1, day: dt.getDate() };
+  }
   return {
     id: m.id ?? i,
-    day: Number.isNaN(d.getTime()) ? null : d.getDate(),
-    month: Number.isNaN(d.getTime()) ? null : d.getMonth() + 1,
-    year: Number.isNaN(d.getTime()) ? null : d.getFullYear(),
+    day: d ? d.day : null,
+    month: d ? d.month : null,
+    year: d ? d.year : null,
     title: m.title ?? m.subject ?? 'Meeting',
     span: m.start_time && m.end_time ? `${hm(m.start_time)} - ${hm(m.end_time)}` : (m.time ?? ''),
     members: arr(m.attendees ?? m.participants).map((a, j) => person(a, j + 1)),
-    extra: Math.max(0, (m.attendees_count ?? arr(m.attendees).length) - 4),
+    extra: Math.max(0, (m.attendees_count ?? m.participants_count ?? arr(m.attendees ?? m.participants).length) - 4),
   };
 }
 

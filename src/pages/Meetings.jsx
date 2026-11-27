@@ -14,7 +14,7 @@ import { createMeeting } from '../api/resources';
 import Dropdown from '../components/Dropdown';
 import { AvatarStack } from '../components/Bits';
 import { useApi, ApiGate } from '../api/useApi.jsx';
-import { listMeetings } from '../api/resources';
+import { listAllMeetings } from '../api/resources';
 import { arr, mapMeeting } from '../api/map';
 import './Meetings.css';
 
@@ -66,7 +66,7 @@ export default function Meetings() {
   // Meetings from the API, grouped by calendar day.
   const state = useApi(async () => {
     const byDay = {};
-    arr(await listMeetings()).map(mapMeeting).forEach((m) => {
+    (await listAllMeetings()).map(mapMeeting).forEach((m) => {
       if (m.day != null) (byDay[`${m.year}-${m.month - 1}-${m.day}`] ||= []).push(m);
     });
     return byDay;
@@ -94,7 +94,14 @@ export default function Meetings() {
 
   // Week-grid cards: a meeting sits in the row of its start hour (first row if unknown).
   const showCols = cols;
-  const times = TIMES;
+  // Rows 9:00-13:00 as in the design, plus any other hour that has a meeting in this period (so none is hidden).
+  const hourOf = (m) => Number(/(\d{1,2}):(\d{2})/.exec(m.span || '')?.[1]);
+  const extraHours = new Set();
+  (view === 'Today' ? cols.slice(0, 1) : cols).forEach((c) => (state.data?.[c.key] || []).forEach((m) => { const h = hourOf(m); if (Number.isFinite(h) && !TIMES.includes(`${h}:00`)) extraHours.add(h); }));
+  const times = [...new Set([...TIMES, ...[...extraHours].map((h) => `${h}:00`)])].sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+  const periodCount = view === 'This Month'
+    ? Object.entries(state.data || {}).filter(([k]) => k.startsWith(`${shown.getFullYear()}-${shown.getMonth()}-`)).reduce((a, [, v]) => a + v.length, 0)
+    : (view === 'Today' ? cols.slice(0, 1) : cols).reduce((a, c) => a + (state.data?.[c.key]?.length || 0), 0);
   function cardsFor(col, time) {
     return (state.data?.[col.key] || []).filter((m) => {
       const hour = /(\d{1,2}):(\d{2})/.exec(m.span || '')?.[1];
@@ -129,6 +136,7 @@ export default function Meetings() {
         <Dropdown label={view} items={['Today', 'This Week', 'This Month']}
           onPick={setView} icon={<ChevronDown size={14} />} />
       </div>
+      {!state.loading && !state.error && periodCount === 0 && <p className="muted" style={{ margin: '0 0 12px' }} role="status">No meetings in this period. Use the arrows or the view menu to look elsewhere, or Add Meeting.</p>}
       {(state.loading || state.error) ? <ApiGate state={state}>{() => null}</ApiGate> : (
         view === 'This Month' ? (
           <div className="card cal-card">

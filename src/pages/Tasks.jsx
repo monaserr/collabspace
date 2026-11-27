@@ -11,6 +11,7 @@ import { CreateTaskModal } from '../components/Modals';
 import Dropdown from '../components/Dropdown';
 import { AvatarStack, PriorityChip, InitialsAvatar, shortDate } from '../components/Bits';
 import { useApi, ApiGate } from '../api/useApi.jsx';
+import { boardWithFallback } from '../api/board';
 import { listAllProjects, getKanban, createTask, setTaskStatus, uploadAll } from '../api/resources';
 import { arr, mapKanban, mapProject } from '../api/map';
 import './Tasks.css';
@@ -69,7 +70,7 @@ export default function Tasks() {
   const selectedId = projectId ?? projects[0]?.id;
   const state = useApi(async () => {
     if (!selectedId) return [];
-    return mapKanban(await getKanban(selectedId));
+    return (await boardWithFallback(selectedId)).cols;
   }, [], [selectedId, reload]);
 
   // Create: POST /tasks against the selected project, then refetch the board.
@@ -124,6 +125,8 @@ export default function Tasks() {
 
       {moveError && <p className="muted" style={{ color: '#D64545', margin: '0 0 12px' }}>{moveError}</p>}
       {(state.loading || state.error) ? <ApiGate state={state}>{() => null}</ApiGate> : (
+      <>
+      {(state.data || []).every((c) => c.tasks.length === 0) && <p className="muted" style={{ margin: '0 0 12px' }}>The server returned no tasks for {selectedName}. Use Create Task to add one.</p>}
       <div className="kanban">
         {(state.data || []).map((col) => (
           <section key={col.key} className="kanban-col">
@@ -158,6 +161,7 @@ export default function Tasks() {
           </section>
         ))}
       </div>
+      </>
       )}
     </div>
   );

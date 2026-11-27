@@ -41,3 +41,14 @@
 .report-form select.field { appearance: auto; }
 .rp-note { margin: 6px 0 0; font-size: 11.5px; }
 .reports-grid .areachart.area-ts { margin-top: 24px; }
+.report-field { min-height: 48px; width: 100%; box-sizing: border-box; }
+.report-note { width: 100%; box-sizing: border-box; resize: vertical; font: inherit; padding: 12px 14px; }
+.report-err { margin: 4px 4px 0; color: #D64545; font-size: 12px; }
+.report-done { margin-top: 10px; padding: 10px 12px; background: #F0F6FF; border-radius: 12px; font-size: 13px; }
+.report-done pre { margin: 8px 0 0; max-height: 140px; overflow: auto; font-size: 11px; white-space: pre-wrap; word-break: break-word; }
+.date-row > * { min-width: 0; }
+.report-form .pk-wrap { display: block; }
+.report-form .pk-trigger { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 16px; background: #fff; border: 1px solid #B8BCC4; border-radius: 16px; font: inherit; font-size: 16px; color: var(--ink-strong); cursor: pointer; text-align: left; }
+.report-form .pk-trigger .ph { color: #8A8F98; }
+.report-form .report-note { border: 1px solid #B8BCC4; border-radius: 16px; background: #fff; outline: none; min-height: 52px; }
+.report-form .report-note:focus, .report-form .pk-trigger:focus-visible { border-color: var(--blue); }

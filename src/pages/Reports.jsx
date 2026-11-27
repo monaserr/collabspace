@@ -2,7 +2,7 @@
 // Everything shown comes from GET /reports/tasks, /reports/projects and
 // /reports/teams. The API sends no time series, so the charts show the
 // current numbers (status counts, progress per project, completion per team).
-import { Select } from '../components/Pickers';
+import { Select, DateField } from '../components/Pickers';
 import { useState } from 'react';
 import { ChevronDown, Calendar } from 'lucide-react';
 import { AiText } from '../components/AiMark';
@@ -81,18 +81,67 @@ export default function Reports() {
         </div>
         <div className="card chart-card">
           <div className="row-between"><h3 className="card-title">Submit a detailed report</h3><AiText /></div>
-          <fieldset disabled className="report-form" style={{ border: 0, padding: 0, margin: 0, opacity: 0.8 }}>
-            <div className="field"><Select disabled options={[]} placeholder="Select Report Type" /></div>
-            <input className="field" placeholder="Add Note" />
-            <div className="date-row">
-              <label className="field date-field"><input placeholder="Start Date" /><Calendar size={15} /></label>
-              <label className="field date-field"><input placeholder="End Date" /><Calendar size={15} /></label>
-            </div>
-            <button className="btn-primary report-submit" type="button">Submit</button>
-          </fieldset>
-          <p className="muted" style={{ margin: '10px 0 0' }}>Submitting reports isn't supported: the server only provides report data to read.</p>
+          <ReportForm data={{ tasks, projects, teams }} />
         </div>
       </div>
     </div>
+  );
+}
+
+// The API has no endpoint that accepts a report (reports/* are read-only), so this form prepares a report on this device:
+// the entered type, note and dates plus the current numbers of the chosen report. Nothing is sent to the server.
+const TYPES = [
+  { value: 'tasks', label: 'Tasks report' },
+  { value: 'projects', label: 'Projects report' },
+  { value: 'teams', label: 'Teams report' },
+];
+function ReportForm({ data }) {
+  const [type, setType] = useState('');
+  const [note, setNote] = useState('');
+  const [start, setStart] = useState('');
+  const [end, setEnd] = useState('');
+  const [errs, setErrs] = useState({});
+  const [done, setDone] = useState(null);
+  function submit(e) {
+    e.preventDefault();
+    const er = {};
+    if (!type) er.type = 'Choose a report type.';
+    if (!note.trim()) er.note = 'Add a short note.';
+    if (start && end && end < start) er.end = 'End date must be on or after the start date.';
+    setErrs(er);
+    if (Object.keys(er).length) return;
+    const body = data[type];
+    const report = {
+      prepared_on_this_device_only: true,
+      type: TYPES.find((t) => t.value === type).label,
+      note: note.trim(), start_date: start || null, end_date: end || null,
+      prepared_at: new Date().toISOString(),
+      data_note: 'Figures are the current values from the report endpoint; they are not filtered by the dates.',
+      data: body?.summary ?? body,
+    };
+    const text = JSON.stringify(report, null, 2);
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    const a = document.createElement('a'); a.href = url; a.download = `collabspace-${type}-report.json`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    setDone({ label: report.type, text });
+  }
+  return (
+    <form className="report-form" onSubmit={submit} noValidate>
+      <div><Select options={TYPES} value={type} onChange={(v) => { setType(v); setDone(null); }} placeholder="Select Report Type" ariaLabel="Report type" className="pk-trigger report-field" />
+        {errs.type && <p className="report-err">{errs.type}</p>}</div>
+      <div><textarea className="field report-note" rows={2} placeholder="Add Note" value={note} onChange={(e) => { setNote(e.target.value); setDone(null); }} aria-label="Report note" />
+        {errs.note && <p className="report-err">{errs.note}</p>}</div>
+      <div className="date-row">
+        <DateField value={start} onChange={setStart} placeholder="Start Date" className="pk-trigger report-field" />
+        <div><DateField value={end} onChange={setEnd} placeholder="End Date" className="pk-trigger report-field" />{errs.end && <p className="report-err">{errs.end}</p>}</div>
+      </div>
+      <button className="btn-primary report-submit" type="submit">Submit</button>
+      {done && (
+        <div className="report-done" role="status">
+          <strong>{done.label} prepared.</strong> A JSON file was downloaded to this device. It was not sent to the server (the API has no way to store reports).
+          <pre>{done.text.slice(0, 600)}{done.text.length > 600 ? '\n…' : ''}</pre>
+        </div>
+      )}
+    </form>
   );
 }

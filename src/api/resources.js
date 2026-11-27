@@ -38,6 +38,18 @@ export const setTaskStatus = (id, status) => request(`/tasks/${id}/status`, { me
 
 // Meetings & AI summaries
 export const listMeetings = (params = {}) => request(`/meetings?${new URLSearchParams(params)}`);
+// All pages of meetings (Laravel paginator), so a meeting on a later page still reaches the calendar.
+export async function listAllMeetings() {
+  const out = [];
+  for (let page = 1; page <= 20; page++) {
+    const res = await listMeetings({ page, per_page: 50 });
+    const rows = Array.isArray(res?.data) ? res.data : Array.isArray(res?.data?.data) ? res.data.data : [];
+    out.push(...rows);
+    const last = res?.data?.meta?.last_page ?? res?.meta?.last_page ?? 1;
+    if (!rows.length || page >= last) break;
+  }
+  return out;
+}
 export const getMeeting = (id) => request(`/meetings/${id}`);
 export const createMeeting = (payload) => request('/meetings', { method: 'POST', body: payload });
 export const getMeetingSummary = (id) => request(`/meetings/${id}/summary`);
