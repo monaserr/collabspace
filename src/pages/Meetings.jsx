@@ -7,7 +7,7 @@
 // slot, and empty slots stay empty. The PDF frame's repeated "Mon 18"
 // labels in every cell are placeholder art, not reproduced.
 import { ChevronLeft, ChevronRight, ChevronDown, Plus } from 'lucide-react';
-import { useState, Fragment } from 'react';
+import { useState, useEffect, Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { AddMeetingModal } from '../components/Modals';
 import { createMeeting } from '../api/resources';
@@ -102,14 +102,22 @@ export default function Meetings() {
   const periodCount = view === 'This Month'
     ? Object.entries(state.data || {}).filter(([k]) => k.startsWith(`${shown.getFullYear()}-${shown.getMonth()}-`)).reduce((a, [, v]) => a + v.length, 0)
     : (view === 'Today' ? cols.slice(0, 1) : cols).reduce((a, c) => a + (state.data?.[c.key]?.length || 0), 0);
+  // Phones: slide the week grid to the first day that has a meeting, so the user does not land on an empty column.
+  useEffect(() => {
+    const g = document.querySelector('.cal-timegrid');
+    if (!g || g.scrollWidth <= g.clientWidth + 4) return;
+    const card = g.querySelector('.meeting-card');
+    g.scrollLeft = card ? Math.max(0, card.closest('.cal-slot').offsetLeft - 64) : 0;
+  }, [state.data, offset, view]);
   function cardsFor(col, time) {
     return (state.data?.[col.key] || []).filter((m) => {
       const hour = /(\d{1,2}):(\d{2})/.exec(m.span || '')?.[1];
       return (hour ? `${Number(hour)}:00` : TIMES[0]) === time;
     }).map((m) => ({ ...m, to: `/meetings/${m.id}` }));
   }
-  const MeetingCard = ({ m }) => (
+  const MeetingCard = ({ m, day }) => (
     <Link to={m.to} className="meeting-card">
+      {day && <span className="mc-day">{day}</span>}
       <strong>{m.title}</strong>
       <span className="muted">{m.span}</span>
       <span className="meeting-card-foot">
@@ -153,6 +161,8 @@ export default function Meetings() {
             </div>
           </div>
         ) : (
+          <>
+          <p className="muted cal-swipe-hint">Swipe sideways to see the other days.</p>
           <div className="cal-timegrid" style={{ gridTemplateColumns: `var(--cal-time-col, 214px) repeat(${view === 'Today' ? 1 : 5}, minmax(var(--cal-day-min, 0px), 1fr))` }}>
             <span className="cal-time-head">Time</span>
             {(view === 'Today' ? showCols.slice(0, 1) : showCols).map((col) => (
@@ -166,13 +176,14 @@ export default function Meetings() {
                   return (
                     <div key={col.key + t} className={`cal-slot${col.today ? ' today-col' : ''}`}>
                       {cards.length === 0 && !col.today && <span className="cal-slot-label" aria-hidden="true">{col.label}<br />{col.date}</span>}
-                      {cards.map((m) => <MeetingCard key={m.id ?? m.title} m={m} />)}
+                      {cards.map((m) => <MeetingCard key={m.id ?? m.title} m={m} day={`${col.label} ${col.date}`} />)}
                     </div>
                   );
                 })}
               </Fragment>
             ))}
           </div>
+          </>
         )
       )}
     </div>

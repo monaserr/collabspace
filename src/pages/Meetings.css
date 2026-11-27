@@ -100,6 +100,16 @@
 .month-nav { font-size: 18px; } .month-nav strong { font-weight: 500; }
 
 /* Phones: a narrow time column and day columns that scroll sideways instead of being cut off. */
+.mc-day, .cal-swipe-hint { display: none; }
 @media (max-width: 700px) {
-  .meetings-page .cal-timegrid { --cal-time-col: 60px; --cal-day-min: 150px; overflow-x: auto; }
+  .meetings-page .cal-timegrid { --cal-time-col: 56px; --cal-day-min: 210px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  /* time column stays visible while the days scroll sideways */
+  .meetings-page .cal-timegrid .cal-time, .meetings-page .cal-timegrid .cal-time-head { position: sticky; left: 0; z-index: 2; background: var(--bg, #f7f8fa); font-size: 13px; }
+  /* the repeated day label inside every empty cell is hidden; each meeting card names its own day instead */
+  .meetings-page .cal-slot-label { display: none; }
+  .meetings-page .cal-timegrid .cal-slot { min-height: 96px; padding: 6px 8px; }
+  .meetings-page .cal-slot .meeting-card { width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+  .meetings-page .cal-slot .meeting-card strong { font-size: 14px; }
+  .cal-swipe-hint { display: block; margin: 6px 2px 0; font-size: 12.5px; }
+  .mc-day { display: block; font-size: 11.5px; font-weight: 600; color: var(--blue, #0057ff); }
 }
