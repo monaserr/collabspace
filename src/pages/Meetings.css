@@ -100,7 +100,18 @@
 .month-nav { font-size: 18px; } .month-nav strong { font-weight: 500; }
 
 /* Phones: a narrow time column and day columns that scroll sideways instead of being cut off. */
-.mc-day, .cal-swipe-hint { display: none; }
+.cal-swipe-hint { display: none; }
+/* The day name now sits on each meeting card; the repeated label in empty cells is hidden at every width. */
+.meetings-page .cal-slot-label { display: none; }
+.mc-day { display: block; font-size: 11.5px; font-weight: 600; color: var(--blue, #0057ff); }
+/* Laptops and tablets: narrower time column, tighter cells so cards get the width, no repeated day label in empty cells. */
+@media (max-width: 1280px) {
+  .meetings-page .cal-timegrid { --cal-time-col: 90px; }
+  .meetings-page .cal-timegrid .cal-slot { padding: 6px 8px; }
+  .meetings-page .cal-slot-label { display: none; }
+  .meetings-page .cal-slot .meeting-card { width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+  .mc-day { display: block; font-size: 11.5px; font-weight: 600; color: var(--blue, #0057ff); }
+}
 @media (max-width: 700px) {
   .meetings-page .cal-timegrid { --cal-time-col: 56px; --cal-day-min: 210px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   /* time column stays visible while the days scroll sideways */

@@ -30,7 +30,7 @@ function Shell() {
       {!bare && <TopNav />}
       <ToastHost />
       <Routes>
-        <Route path="/" element={<Navigate to="/projects" replace />} />
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:id/*" element={<ProjectDetail />} />
@@ -45,6 +45,7 @@ function Shell() {
         <Route path="/files" element={<FilesPage />} />
         <Route path="/signin" element={<SignIn />} />
         <Route path="/signup" element={<SignUp />} />
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
     </>
   );
