@@ -207,8 +207,8 @@ export default function Chats() {
               {active.kind === 'dm'
                 ? <img className="avatar" src={active.avatar} alt="" />
                 : <span className="channel-ico">#</span>}
-              <div style={{ flex: 1 }}>
-                <strong>{active.name}</strong>
+              <div className="chat-open-title" style={{ flex: 1 }}>
+                <strong title={active.name}>{active.name}</strong>
                 <p className="muted" style={{ margin: 0, fontSize: 12 }}>
                   {active.kind === 'dm'
                     ? (active.sub || 'Senior UI/UX')

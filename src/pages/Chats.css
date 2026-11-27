@@ -174,3 +174,17 @@
 .chat-section-btn { cursor: pointer; user-select: none; }
 .chat-section-btn:focus-visible { outline: 2px solid #0057ff55; outline-offset: 2px; border-radius: 6px; }
 .chat-inbox-note { font-size: 13px; line-height: 1.45; margin: 4px 0 10px; }
+
+/* Conversation header: the title takes the free space and stays on one line; icons never shrink. */
+.chat-open-title { min-width: 0; }
+.chat-open-title strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-open-title p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-open-head .icon-btn, .chat-open-head .chat-back, .chat-open-head .channel-ico, .chat-open-head .avatar { flex: none; }
+@media (max-width: 640px) {
+  .chats-page .chat-open-head { gap: 6px; padding: 0 8px 0 10px; min-height: 72px; }
+  .chats-page .chat-open-head strong { font-size: 16px; }
+  /* voice and video are unavailable on this server; on a phone they only take the title's space */
+  .chats-page .chat-open-head .icon-btn[aria-label^="Voice call"], .chats-page .chat-open-head .icon-btn[aria-label^="Video call"] { display: none; }
+  .chats-page .chat-open-head .icon-btn { width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .chats-page .chat-open-head .icon-btn svg { width: 19px; height: 19px; }
+}
