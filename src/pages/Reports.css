@@ -20,7 +20,7 @@
 }
 
 /* design "Reports" frame details */
-.reports-grid .filter-btn { border: 0; background: transparent; padding: 0; font-size: 13px; color: var(--ink-strong); gap: 4px; }
+.reports-grid .filter-btn { display: inline-flex; align-items: center; flex-direction: row-reverse; border: 0; background: transparent; padding: 0; font-size: 13px; color: var(--ink-strong); gap: 4px; }
 .reports-grid .ai-ico { color: #005AFB; }
 .reports-grid .kpi-label { font-size: 18px; }
 .reports-grid .kpi-value { font-size: 48px; line-height: 1.05; }
@@ -51,3 +51,5 @@
 .report-form .pk-trigger .ph { color: #8A8F98; }
 .report-form .report-note { border: 1px solid #B8BCC4; border-radius: 16px; background: #fff; outline: none; min-height: 52px; }
 .report-form .report-note:focus, .report-form .pk-trigger:focus-visible { border-color: var(--blue); }
+.reports-grid .areachart.area-plain { margin-top: 12px; }
+@media (min-width: 641px) and (max-width: 899px) { .reports-grid { grid-template-columns: minmax(0, 1fr); } .reports-grid .kpi, .reports-grid .chart-card { grid-column: auto !important; } }
