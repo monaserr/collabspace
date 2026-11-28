@@ -68,7 +68,7 @@ export default function Reports() {
             <h3 className="card-title">Projects Progress</h3>
             <Dropdown label={only} items={['All Projects', ...projList.map((p) => p.name)]} onPick={setOnly} icon={<ChevronDown size={14} />} />
           </div>
-          {charts ? <AreaChart points={projCum} color="#22C55E" fixedTop={100} label="Project completion, cumulative % by month" unit=" %" /> : histNote}
+          {charts ? <AreaChart points={projCum} color="#22C55E" plain fillTop={0.45} strokeWidth={1.5} fixedTop={100} label="Project completion, cumulative % by month" unit=" %" /> : histNote}
           <p className="muted rp-note">Cumulative % of tasks completed by month end ({year}){only === 'All Projects' ? ', all projects' : `, ${only}`}</p>
         </div>
         <div className="card chart-card">
@@ -76,7 +76,7 @@ export default function Reports() {
             <h3 className="card-title">Worker Activity Rate</h3>
             <Dropdown label="Monthly" items={['Monthly']} onPick={() => {}} icon={<ChevronDown size={14} />} />
           </div>
-          {charts ? <AreaChart points={charts.perMonth} fill={false} label="Tasks completed per month" unit=" completed" /> : histNote}
+          {charts ? <AreaChart points={charts.perMonth} fill={false} plain strokeWidth={3.5} label="Tasks completed per month" unit=" completed" /> : histNote}
           <p className="muted rp-note">Tasks completed per month ({year}) across all projects</p>
         </div>
         <div className="card chart-card">
