@@ -9,13 +9,13 @@
 // Files = the same 3-column card grid as the project Files tab.
 // /auth/me feeds the header, stats and activities;
 // /auth/profile/tasks feeds the Tasks tab; /auth/profile/files feeds Files.
+import FileIcon from '../components/FileIcon';
 import { useState } from 'react';
 import { CalendarDays, Briefcase, Clock, FileText, CheckCircle2 , BadgeCheck} from 'lucide-react';
 import { InitialsAvatar, DownloadButton } from '../components/Bits';
 import { useApi, ApiGate } from '../api/useApi.jsx';
 import { me, myTasks, myFiles } from '../api/auth';
 import { arr, mapMe, mapFileItem, timeAgo } from '../api/map';
-import pdfIcon from '../assets/pdf-acrobat.png';
 import './Profile.css';
 
 function Header({ user, stats }) {
@@ -93,7 +93,7 @@ function Files({ items, live }) {
       {live && items.length === 0 && <p className="muted">No files uploaded yet.</p>}
       {items.map((f, i) => (
         <div className="card pf-filecard" key={`${f.name}-${i}`}>
-          <img className="pf-file-icon" src={pdfIcon} alt="PDF" />
+          <FileIcon name={f.name} size={34} className="pf-file-icon" />
           <div className="pf-file-text">
             <strong>{f.name}</strong>
             {f.by && <span className="muted">By {f.by}</span>}

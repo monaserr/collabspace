@@ -3,6 +3,7 @@
 // Active Projects, Recent Files, Tasks progress, Teams, Upcoming meetings, Ask AI card.
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import FileIcon from '../components/FileIcon';
 import { ClipboardList, ClipboardCheck, Briefcase, FileText, FileCode2, Database, ChevronDown, CalendarDays, Bot, SendHorizonal , BadgeCheck} from 'lucide-react';
 import { Gauge, ColumnChart } from '../components/Charts';
 import aiRobot from '../assets/ai-robot.png';
@@ -116,7 +117,7 @@ export default function DashboardPage() {
           {files.length === 0 && <p className="muted">No recent files yet.</p>}
           {files.map((f) => (
             <div className="db-file" key={f.name}>
-              <span className="db-file-icon" style={{ background: f.tint ?? '#EAF1FF', color: f.color ?? 'var(--blue)' }}>{f.img ? <img className="db-file-img" src={f.img} alt="" /> : f.icon ? <f.icon size={16} /> : <FileText size={16} />}</span>
+              <span className="db-file-icon"><FileIcon name={f.name} size={30} /></span>
               <div className="db-file-meta"><strong>{f.name}</strong><small>By {f.by} • {f.time}</small></div>
               <DownloadButton id={f.id} name={f.name} className="db-file-dl-btn" />
             </div>

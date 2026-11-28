@@ -1,11 +1,11 @@
 // Project detail ("Alpha") - follows frames 181-1158 (Overview), 181-1418 (Tasks),
 // 181-1982 (Teams), 181-2367 (Files): breadcrumb, title + completion chip,
 // Due Date card, Overview/Tasks/Teams/Files tabs.
+import FileIcon from '../components/FileIcon';
 import { notify } from '../components/Toast';
 import { useNavigate, NavLink, useParams, Routes, Route } from 'react-router-dom';
 import { useRef, useState } from 'react';
 import { Calendar, CheckCircle, Info, BadgeCheck } from 'lucide-react';
-import pdfIcon from '../assets/pdf-acrobat.png';
 import { Gauge, ColumnChart } from '../components/Charts';
 import { InitialsAvatar, DownloadButton, shortDate } from '../components/Bits';
 import { TaskCard } from './Tasks';
@@ -161,7 +161,7 @@ function FileCard({ f }) {
   const meta = [f.size, f.ago ?? (f.time ? formatDateTime(f.time) : '')].filter(Boolean).join(' • ');
   return (
     <div className="card file-card">
-      <img className="pdf-ico-img" src={pdfIcon} alt="PDF" />
+      <FileIcon name={f.name} size={34} className="pdf-ico-img" />
       <div className="file-text">
         <strong>{f.name}</strong>
         {f.by && <span className="muted">By {f.by}</span>}

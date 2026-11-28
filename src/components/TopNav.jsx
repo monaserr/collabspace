@@ -34,6 +34,17 @@ export default function TopNav() {
   const [pos, setPos] = useState(null);
   const ref = useRef(null);
   const headRef = useRef(null);
+  const pillsRef = useRef(null);
+  const [moreRight, setMoreRight] = useState(false);
+  useEffect(() => {
+    const el = pillsRef.current; if (!el) return undefined;
+    const upd = () => setMoreRight(el.scrollWidth - el.scrollLeft - el.clientWidth > 4);
+    const a = el.querySelector('.pill.active');
+    if (a && el.scrollWidth > el.clientWidth) { const want = a.offsetLeft - (el.clientWidth - a.offsetWidth) / 2; el.scrollLeft = Math.max(0, want); }
+    upd();
+    el.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
+    return () => { el.removeEventListener('scroll', upd); window.removeEventListener('resize', upd); };
+  }, [loc.pathname]);
   useEffect(() => {
     const el = headRef.current; if (!el) return undefined;
     const apply = () => document.documentElement.style.setProperty('--nav-h', `${el.getBoundingClientRect().height}px`);
@@ -116,7 +127,7 @@ export default function TopNav() {
     <header className="topnav" ref={headRef}>
       <div className="topnav-inner" ref={ref}>
         <span className="logo">Collabspace</span>
-        <nav className="nav-pills">
+        <nav className={`nav-pills${moreRight ? ' more-right' : ''}`} ref={pillsRef}>
           {LINKS.map((l) => (
             <NavLink key={l} to={`/${l.toLowerCase()}`} className={({ isActive }) => `pill${isActive ? ' active' : ''}`}>
               {l}

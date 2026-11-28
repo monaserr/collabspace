@@ -49,3 +49,8 @@
 
 /* Panels never grow past the screen; long lists (notifications, search results) scroll inside. */
 .nav-panel { max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; box-sizing: border-box; max-width: calc(100vw - 16px); }
+
+/* phone: fade the right edge while more tabs are scrolled out of view */
+@media (max-width: 900px) {
+  .nav-pills.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+}

@@ -32,7 +32,7 @@
 
 .db-file { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .db-file:last-child { border-bottom: 0; }
-.db-file-icon { width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.db-file-icon { width: 36px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
 .db-file-meta { flex: 1; min-width: 0; }
 .db-file-meta strong { display: block; font-size: 12.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .db-file-meta small { color: var(--muted); font-size: 11px; }

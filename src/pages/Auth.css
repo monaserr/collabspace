@@ -108,13 +108,13 @@
 /* Short laptop screens: keep the whole card (and the links under it) on screen. */
 @media (max-height: 900px) {
   .auth-main, .auth-main-up { padding-top: 16px; padding-bottom: 20px; }
-  .auth-card, .auth-main-up .auth-card { padding-top: 28px; padding-bottom: 24px; }
+  .auth-card, .auth-main-up .auth-card { padding-top: 42px; padding-bottom: 24px; }
   .auth-main-up .auth-sub { margin-top: 20px; }
 }
 @media (max-height: 800px) {
   .auth-top { padding-top: 8px; padding-bottom: 0; }
   .auth-main, .auth-main-up { padding-top: 8px; padding-bottom: 12px; }
-  .auth-card, .auth-main-up .auth-card { padding-top: 22px; padding-bottom: 18px; }
+  .auth-card, .auth-main-up .auth-card { padding-top: 36px; padding-bottom: 18px; }
   .auth-main-up .auth-sub, .auth-sub { margin-top: 8px; margin-bottom: 14px; }
   .auth-or { margin: 14px 0; }
   .auth-form label { margin-top: 12px; }
