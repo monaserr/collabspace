@@ -64,7 +64,7 @@ export function useOverview(projects = [], fixed = null) {
     const { points, undated, approx } = monthSeries(state.data.tasks, year);
     body = (
       <>
-        <AreaChart points={points} label={`Tasks completed per month, ${year}`} unit=" completed" color="#4285F4" plain />
+        <AreaChart points={points} label={`Tasks completed per month, ${year}`} unit=" completed" color="#4285F4" strokeWidth={2.5} plain />
         <p className="muted ov-note">Tasks completed per month ({year}, by completion date){approx ? ` · ${approx} task(s) without a completion date placed by last update or due date` : ''}{undated ? ` · ${undated} completed without any date not shown` : ''}{state.data.source !== 'boards' ? ` · source: ${state.data.source}` : ''}{state.data.failed ? ` · ${state.data.failed} board(s) could not be read` : ''}</p>
       </>
     );
