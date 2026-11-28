@@ -238,3 +238,5 @@
 .areachart.area-ts { height: auto; aspect-ratio: 600 / 220; max-height: 260px; }
 /* Dashboard overview card has a fixed 282px height: cap the chart so the axis labels and the caption are never clipped */
 @media (min-width: 901px) { .db-overview .areachart.area-ts { max-height: 190px; } }
+@media (max-width: 900px) { .db-row2 > .db-card.db-overview { height: auto; overflow: visible; } }
+.areachart.area-plain { aspect-ratio: auto; height: auto; }
