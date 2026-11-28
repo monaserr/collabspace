@@ -236,3 +236,5 @@
 .ov-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
 .ov-note { margin: 4px 0 0; font-size: 11.5px; }
 .areachart.area-ts { height: auto; aspect-ratio: 600 / 220; max-height: 260px; }
+/* Dashboard overview card has a fixed 282px height: cap the chart so the axis labels and the caption are never clipped */
+@media (min-width: 901px) { .db-overview .areachart.area-ts { max-height: 190px; } }
