@@ -76,9 +76,11 @@ export function ColumnChart({ points = [], colors = [], empty = 'Nothing to char
 }
 
 // Smooth area chart for a time series: points [{ label, value }]. Integer y ticks (four equal steps), light blue fill under a blue line.
-export function AreaChart({ points = [], empty = 'Nothing to chart yet.', label = 'Chart', unit = '', color = '#005AFB', fill = true, strokeWidth = 2, fixedTop = null }) {
+export function AreaChart({ points = [], empty = 'Nothing to chart yet.', label = 'Chart', unit = '', color = '#005AFB', fill = true, strokeWidth = 2, fixedTop = null, plain = false }) {
   if (!points.length) return <p className="muted bar-empty">{empty}</p>;
-  const W = 600, H = 220, L = 38, B = 26, T = 14, R = 14;
+  // plain: the Figma "Project overview" look (no gridlines, no point markers, light fill, wide frame)
+  const W = plain ? 700 : 600, H = plain ? 190 : 220, L = plain ? 40 : 38, B = 26, T = 14, R = 14;
+  const fmt = (v) => (plain && v >= 1000 ? `${v / 1000}k` : v);
   const rawMax = Math.max(1, ...points.map((p) => p.value));
   const rough = Math.max(1, Math.ceil(rawMax / 4));
   const mag = Math.pow(10, Math.floor(Math.log10(rough)));
@@ -99,14 +101,14 @@ export function AreaChart({ points = [], empty = 'Nothing to chart yet.', label 
   const gid = `ag${label.replace(/\W/g, '')}`;
   const step = n > 8 ? 2 : 1;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="areachart area-ts" role="img" aria-label={label}>
-      <defs><linearGradient id={gid} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={color} stopOpacity="0.28" /><stop offset="1" stopColor={color} stopOpacity="0.02" /></linearGradient></defs>
+    <svg viewBox={`0 0 ${W} ${H}`} className={`areachart area-ts${plain ? ' area-plain' : ''}`} role="img" aria-label={label}>
+      <defs><linearGradient id={gid} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={color} stopOpacity={plain ? 0.14 : 0.28} /><stop offset="1" stopColor={color} stopOpacity={plain ? 0 : 0.02} /></linearGradient></defs>
       {[0, 1, 2, 3, 4].map((k) => (
-        <g key={k}><line x1={L} x2={W - R} y1={y(k * tick)} y2={y(k * tick)} stroke="#F1F3F6" /><text x={L - 8} y={y(k * tick) + 3} textAnchor="end" fontSize="10" fill="#8A8F98">{k * tick}</text></g>
+        <g key={k}>{!plain && <line x1={L} x2={W - R} y1={y(k * tick)} y2={y(k * tick)} stroke="#F1F3F6" />}<text x={L - 8} y={y(k * tick) + 3} textAnchor="end" fontSize="10" fill="#8A8F98">{fmt(k * tick)}</text></g>
       ))}
       {fill && <path d={`${d} L ${pts[n - 1][0]} ${base} L ${pts[0][0]} ${base} Z`} fill={`url(#${gid})`} />}
-      <path d={d} fill="none" stroke={color} strokeWidth={fill ? strokeWidth : Math.max(strokeWidth, 3)} strokeLinecap="round" />
-      {n <= 12 && pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="2.5" fill="#fff" stroke={color} strokeWidth="1.5"><title>{`${points[i].label}: ${points[i].value}${unit}`}</title></circle>)}
+      <path d={d} fill="none" stroke={color} strokeWidth={plain ? 2.5 : fill ? strokeWidth : Math.max(strokeWidth, 3)} strokeLinecap="round" />
+      {n <= 12 && !plain && pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="2.5" fill="#fff" stroke={color} strokeWidth="1.5"><title>{`${points[i].label}: ${points[i].value}${unit}`}</title></circle>)}
       {points.map((p, i) => (i % step === 0 ? <text key={p.label + i} x={x(i)} y={H - 8} textAnchor="middle" fontSize="10" fill="#8A8F98">{p.label}</text> : null))}
     </svg>
   );
